@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Türk Masalları</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero-fullscreen">
+    <h1>Türk Masalları</h1>
+    <p>Geleneksel sözlü anlatı mirasımızın kaynak metinlerle derlenmiş seçkin masal külliyatı.</p>
+  </header>
+
+  <main class="content-area">
+    <div class="wrapper">
+      
+      <!-- CONTROLS DECK -->
+      <nav class="controls-deck">
+        <div class="search-wrap">
+          <input type="text" id="searchInput" placeholder="Masal başlığında ara..." onkeyup="searchByTitle()">
+        </div>
+        <div class="btn-actions">
+          <button class="ctrl-btn btn-select" onclick="chooseRandomTale()">Masal Seç</button>
+          <button class="audio-btn" id="audioToggleBtn" onclick="toggleAudio()" title="Müziği Aç / Kapat">
+            <svg id="audioIcon" viewBox="0 0 24 24">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <button class="theme-btn" id="nightModeBtn" onclick="toggleTheme()" title="Gece / Gündüz Modu">
+            <svg id="themeIcon" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- TALES CARDS (Vertical Stack) -->
+      <div class="cards-container" id="cardsContainer">
+        <!-- Cards injected here -->
+      </div>
+
+      <!-- COMPACT BIBLIOGRAPHY BOX -->
+      <section class="bib-box">
+        <h2>Kaynakça</h2>
+        <div class="bib-list" id="bibList">
+          <!-- Bibliography text injected here -->
+        </div>
+      </section>
+
+      <!-- OKUR DEFTERİ -->
+      <section class="feedback-box">
+        <h2>Okur Defteri</h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem;">Masal diyarımıza adınızı bırakın.</p>
+        <div class="feedback-form">
+          <input type="text" id="visitorName" placeholder="Adınızı giriniz...">
+          <button class="ctrl-btn" id="btnFeedback">Kaydet</button>
+        </div>
+        <p id="feedbackResult"></p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Türk Masalları Derlemesi — Geleneksel Sözlü Edebiyat Araştırma Portalı</p>
+    <br>
+    <button class="footer-btn" id="btnRepo">GitHub Deposuna Git</button>
+  </footer>
+
+  <!-- ARKA PLAN SESİ (Masalsı Atmosfer) -->
+  <audio id="bgAudio" loop>
+    <source src="gorseller/arka%20plan%20ses.mp3" type="audio/mp3">
+    Tarayıcınız ses etiketini desteklemiyor.
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
