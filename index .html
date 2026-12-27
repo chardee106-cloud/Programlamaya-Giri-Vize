@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Türk Masalları</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-title: 'Cormorant Garamond', serif;
+      --font-body: 'Lora', serif;
+      --gold-main: #dfa84a;
+      --gold-bright: #f3c267;
+      --gold-dark: #b8822d;
+      --firuze-main: #2fb2bc;
+      --firuze-bright: #74dde2;
+      --firuze-dark: #0b7078;
+      --story-bg: #faf7f1;
+      --story-text: #26211d;
+      
+      --page-bg: #100e0d;
+      --card-bg: #faf7f1;
+      --card-border: rgba(201, 160, 92, 0.28);
+      --card-text: #26211d;
+      --card-muted: #5f5951;
+      
+      --deck-bg: rgba(24, 21, 19, 0.94);
+      --deck-border: rgba(201, 160, 92, 0.38);
+      --box-border: rgba(201, 160, 92, 0.35);
+      --btn-bg: #26211d;
+      --btn-text: #f3eee5;
+      --btn-border: rgba(201, 160, 92, 0.4);
+      --tezhip-gold: #c9933b;
+
+      --box-bg: rgba(24, 21, 19, 0.88);
+      --text-main: #f3eee5;
+      --text-muted: #bbb2a5;
+    }
+
+    body.dark-mode {
+      --page-bg: #0a0908;
+      --story-bg: #1d1917;
+      --story-text: #e9e2d6;
+      --card-bg: #1d1917;
+      --card-border: rgba(201, 160, 92, 0.38);
+      --card-text: #f3eee5;
+      --card-muted: #bbb2a5;
+      
+      --deck-bg: rgba(18, 16, 14, 0.95);
+      --deck-border: rgba(201, 160, 92, 0.45);
+      --box-border: rgba(201, 160, 92, 0.45);
+      --btn-bg: #1f1b18;
+      --btn-text: #f3eee5;
+      --btn-border: rgba(201, 160, 92, 0.5);
+      --tezhip-gold: #e5b058;
+
+      --box-bg: rgba(18, 16, 14, 0.92);
+      --text-main: #f3eee5;
+      --text-muted: #b0a798;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.3s, color 0.3s; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); font-size: 16px; background-color: var(--page-bg); color: var(--text-main); line-height: 1.7; overflow-x: hidden; }
+
+    /* HERO SECTION */
+    .hero-fullscreen {
+      position: relative;
+      height: 100vh;
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      background-image: 
+        linear-gradient(180deg, rgba(16, 14, 13, 0.3) 0%, rgba(16, 14, 13, 0.7) 70%, var(--page-bg) 100%),
+        url('gorseller/1 numaralı görsel..png');
+      background-size: cover;
+      background-position: center 25%;
+      background-attachment: fixed;
+      z-index: 1;
+    }
+    .hero-fullscreen h1 {
+      font-family: var(--font-title);
+      font-size: clamp(4rem, 10vw, 7.5rem);
+      font-weight: 700;
+      color: var(--gold-main);
+      text-shadow: 0 4px 20px rgba(0,0,0,0.9), 0 0 30px rgba(223,168,74,0.4);
+      margin-bottom: 1rem;
+    }
+    .hero-fullscreen p {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      max-width: 600px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+    }
+
+    /* MAIN CONTENT AREA WITH ZEMIN BACKGROUND */
+    .content-area {
+      position: relative;
+      z-index: 10;
+      margin-top: -50px;
+      padding: 4rem 1.5rem 6rem;
+      background-image: 
+        linear-gradient(180deg, var(--page-bg) 0%, rgba(16, 14, 13, 0.8) 15%, rgba(16, 14, 13, 0.8) 85%, var(--page-bg) 100%),
+        url('gorseller/zemin .jpeg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      border-top: 2px solid var(--tezhip-gold);
+      box-shadow: 0 -10px 40px rgba(0,0,0,0.8);
+    }
+    
+    .wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* CONTROLS DECK */
+    .controls-deck {
+      background: var(--deck-bg);
+      border: 1px solid var(--deck-border);
+      border-radius: 14px;
+      padding: 0.9rem 1.3rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 2.2rem;
+      z-index: 50;
+    }
+
+    .search-wrap { flex: 1 1 240px; display: flex; align-items: center; gap: 0.7rem; }
+
+    /* UMAY ANA: imleci gözleri ve başıyla takip eden küçük karakter */
+    .umay { flex: none; width: 84px; height: 96px; margin: -38px 0 -14px -4px; background: none; border: none; padding: 0; border-radius: 12px; }
+    .umay svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .umay-body { animation: umayBreath 3.6s ease-in-out infinite; }
+    .umay-wing { transform-box: fill-box; animation: umayWing 3.6s ease-in-out infinite; }
+    .umay-wing.sol { transform-origin: 100% 40%; }
+    .umay-wing.sag { transform-origin: 0% 40%; --yon: -1; }
+    .umay:hover .umay-wing { animation-duration: 0.5s; }
+    .umay-eye { transform-box: fill-box; transform-origin: center; animation: umayBlink 5s infinite; }
+    @keyframes umayBreath { 50% { transform: translateY(-2px); } }
+    @keyframes umayWing { 50% { transform: rotate(calc(var(--yon, 1) * 10deg)); } }
+    @keyframes umayBlink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.08); } }
+    .search-wrap input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      border: 1px solid var(--deck-border);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f0f5fa;
+      outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--firuze-main); }
+    
+    .btn-actions { display: flex; gap: 0.65rem; align-items: center; }
+    .ctrl-btn {
+      font-family: var(--font-title);
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.52rem 1.2rem;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { background: rgba(47, 178, 188, 0.16); }
+    .btn-select { background: rgba(47, 178, 188, 0.16); color: var(--firuze-bright); border-color: var(--firuze-main); }
+    .btn-select:hover { background: rgba(47, 178, 188, 0.3); }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--firuze-main); outline-offset: 3px; }
+
+    /* OKUMA ARAÇLARI (Sesli oku, yazı boyutu, süre) */
+    .reading-tools { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+    .tool-btn, .wiki-chip {
+      font-family: var(--font-body); font-size: 0.92rem; color: inherit;
+      background: transparent; border: 1px solid rgba(160, 130, 85, 0.6);
+      border-radius: 20px; min-height: 40px; min-width: 44px; padding: 0.3rem 1rem;
+    }
+    .tool-btn:hover, .wiki-chip:hover { background: rgba(47, 178, 188, 0.16); }
+    .tool-btn:disabled { opacity: 0.45; }
+    .read-time { font-size: 0.9rem; margin-left: auto; }
+    .speech-note { flex-basis: 100%; font-size: 0.9rem; }
+    .speech-note:empty { display: none; }
+    .reading-text p { padding: 0.15rem 0.4rem; margin: 0 -0.4rem 1.3rem; border-radius: 6px; }
+    .reading-text p.speaking { background: rgba(47, 178, 188, 0.28); }
+
+    /* MASALIN DÜNYASI (Vikipedi API) */
+    .tale-world { margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px dashed rgba(201, 160, 92, 0.4); }
+    .tale-world h3 { font-family: var(--font-title); font-size: 1.4rem; line-height: 1.3; }
+    .tale-world p { font-size: 0.92rem; margin-bottom: 0.8rem; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .author-link { font: inherit; color: var(--firuze-bright); background: none; border: none; text-decoration: underline; text-underline-offset: 3px; padding: 0; text-align: left; }
+    .author-link:hover { color: #fff; }
+
+    /* ANAHTAR SÖZLER VE EN YAKIN MASAL (metin analizinden) */
+    .tale-keys { margin-bottom: 1.4rem; }
+    .tale-keys p { font-size: 0.92rem; margin-bottom: 0.6rem; }
+    .wiki-chip[aria-pressed="true"] { background: var(--firuze-main); color: #100e0d; }
+    .reading-text mark { background: var(--gold-main); color: #100e0d; border-radius: 3px; padding: 0 0.15em; }
+    .next-tale { margin-top: 1.6rem; }
+
+    /* MASALLARIN SÖZ HAZİNESİ */
+    .word-box { background: var(--box-bg); border: 1px solid var(--box-border); border-radius: 12px; padding: 1.8rem 1.5rem; margin-top: 4rem; scroll-margin-top: 6rem; }
+    .word-box h2 { font-family: var(--font-title); color: var(--gold-main); font-size: 1.8rem; text-align: center; line-height: 1.3; }
+    .tale-card { scroll-margin-top: 6.5rem; }
+    .word-box > p { text-align: center; color: var(--text-muted); font-size: 0.95rem; margin: 0.4rem auto 1.2rem; max-width: 34rem; }
+    .word-cloud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.1rem 0.9rem; }
+    .cloud-word { font-family: var(--font-title); font-weight: 600; line-height: 1.15; color: var(--text-main); background: none; border: none; border-bottom: 2px solid transparent; padding: 0.2rem 0.25rem; min-height: 36px; }
+    .cloud-word:hover { border-bottom-color: rgba(201, 160, 92, 0.6); }
+    .cloud-word[aria-pressed="true"] { color: var(--firuze-bright); border-bottom-color: var(--firuze-main); }
+    .word-detail { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px dashed var(--box-border); }
+    .word-detail h3 { font-family: var(--font-title); font-size: 1.5rem; color: var(--text-main); line-height: 1.3; margin-bottom: 0.6rem; }
+    .word-row { display: grid; grid-template-columns: 10.5rem 1fr; align-items: center; gap: 0.8rem; width: 100%; min-height: 40px; background: none; border: none; border-radius: 6px; color: var(--text-main); font: inherit; font-size: 0.95rem; text-align: left; padding: 0 0.5rem; }
+    .word-row:hover { background: rgba(47, 178, 188, 0.14); }
+    .word-bar { display: flex; align-items: center; gap: 0.6rem; }
+    .word-bar i { height: 12px; min-width: 4px; background: var(--firuze-main); border-radius: 0 4px 4px 0; }
+    .word-detail .wiki-chip { margin-top: 0.9rem; color: var(--text-main); }
+
+    .wiki-dialog {
+      margin: auto; width: min(560px, calc(100vw - 2rem)); max-height: 85vh; overflow-y: auto;
+      background: var(--story-bg); color: var(--story-text); border: 1px solid var(--firuze-main);
+      border-radius: 14px; padding: 1.6rem; box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .wiki-dialog::backdrop { background: rgba(4, 8, 14, 0.75); }
+    .wiki-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.8rem; }
+    .wiki-head h2 { font-family: var(--font-title); font-size: 2rem; line-height: 1.2; }
+    .wiki-body img { display: block; max-width: 100%; max-height: 260px; margin: 0 auto 1rem; border-radius: 8px; }
+    .wiki-body p { white-space: pre-line; margin-bottom: 1rem; }
+    .wiki-body a { color: inherit; text-decoration-color: var(--firuze-main); text-underline-offset: 3px; }
+    .wiki-credit { font-size: 0.85rem; }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--btn-border);
+      color: var(--text-main);
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex; justify-content: center; align-items: center;
+      background: var(--btn-bg);
+    }
+    .theme-btn:hover { background: rgba(47, 178, 188, 0.16); }
+    .theme-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+    /* COMPACT FAIRY TALE CARDS (Vertical Stack) */
+    .cards-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    .tale-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
+      color: var(--card-text);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .tale-summary-box {
+      padding: 1.25rem 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.2rem;
+      min-height: 98px;
+      border-bottom: 1px solid transparent;
+      cursor: pointer;
+    }
+    .tale-card.active .tale-summary-box { border-bottom-color: rgba(0, 0, 0, 0.08); }
+    body.dark-mode .tale-card.active .tale-summary-box { border-bottom-color: rgba(255, 255, 255, 0.08); }
+
+    .summary-text-group { flex: 1; min-width: 0; }
+    .tale-title {
+      font-family: var(--font-title);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--baslik);
+      margin-bottom: 0.25rem;
+    }
+    
+    .tale-excerpt {
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      color: var(--card-muted);
+      line-height: 1.55;
+    }
+
+    .btn-read-toggle {
+      font-family: var(--font-title);
+      font-size: 1.02rem;
+      font-weight: 600;
+      padding: 0.5rem 1.2rem;
+      border-radius: 22px;
+      border: 1px solid var(--firuze-main);
+      background: transparent;
+      color: var(--firuze-dark);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    body.dark-mode .btn-read-toggle { color: var(--firuze-bright); }
+    .btn-read-toggle:hover, body.dark-mode .btn-read-toggle:hover { background: rgba(47, 178, 188, 0.16); }
+
+    /* READING VIEWPORT INSIDE CARD */
+    .reading-viewport {
+      display: none;
+      position: relative;
+      padding: 2rem 2.2rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .tale-card.active .reading-viewport {
+      display: block;
+      animation: fadeInStory 0.35s ease-in;
+    }
+    @keyframes fadeInStory { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Tezhip Accents */
+    .tezhip-frame { position: absolute; inset: 8px; pointer-events: none; border: 1px solid rgba(223, 168, 74, 0.22); border-radius: 8px; }
+    .tezhip-corner { position: absolute; width: 30px; height: 30px; color: var(--tezhip-gold); opacity: 0.75; }
+    .tezhip-tl { top: -1px; left: -1px; }
+    .tezhip-tr { top: -1px; right: -1px; transform: scaleX(-1); }
+    .tezhip-bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
+    .tezhip-br { bottom: -1px; right: -1px; transform: scale(-1); }
+
+    /* Bütün masalların zemini tek renk */
+    .reading-viewport { background-color: var(--story-bg); color: var(--story-text); }
+
+    /* Her masalın başlığı ayrı bir Türk renginde (ikinci satırlar gece modu içindir) */
+    .tale-card[data-id="1"] { --baslik: #b3202a; } /* Al */
+    body.dark-mode .tale-card[data-id="1"] { --baslik: #ff938e; }
+    .tale-card[data-id="2"] { --baslik: #0b7078; } /* Firuze */
+    body.dark-mode .tale-card[data-id="2"] { --baslik: #5fd3d9; }
+    .tale-card[data-id="3"] { --baslik: #1f4fa3; } /* Çini mavisi */
+    body.dark-mode .tale-card[data-id="3"] { --baslik: #93b7ff; }
+    .tale-card[data-id="4"] { --baslik: #8e2a78; } /* Erguvan */
+    body.dark-mode .tale-card[data-id="4"] { --baslik: #ec9fd8; }
+    .tale-card[data-id="5"] { --baslik: #a5451a; } /* Kiremit */
+    body.dark-mode .tale-card[data-id="5"] { --baslik: #f5a67f; }
+    .tale-card[data-id="6"] { --baslik: #1f6b45; } /* Çam yeşili */
+    body.dark-mode .tale-card[data-id="6"] { --baslik: #83d6a8; }
+    .tale-card[data-id="7"] { --baslik: #a81a50; } /* Nar çiçeği */
+    body.dark-mode .tale-card[data-id="7"] { --baslik: #ff98b8; }
+    .tale-card[data-id="8"] { --baslik: #596810; } /* Zeytin */
+    body.dark-mode .tale-card[data-id="8"] { --baslik: #c8d670; }
+    .tale-card[data-id="9"] { --baslik: #453d92; } /* Gece moru */
+    body.dark-mode .tale-card[data-id="9"] { --baslik: #b9b4ff; }
+
+    .reading-content-scroll { max-height: 560px; overflow-y: auto; padding-right: 1.2rem; scrollbar-width: thin; scrollbar-color: var(--tezhip-gold) transparent; position: relative; z-index: 2; }
+    .reading-content-scroll::-webkit-scrollbar { width: 7px; }
+    .reading-content-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); border-radius: 4px; }
+    .reading-content-scroll::-webkit-scrollbar-thumb { background: var(--tezhip-gold); border-radius: 4px; }
+
+    .story-hero-art { width: 100%; margin: 0.6rem 0 1.6rem; border-radius: 10px; overflow: hidden; border: 1px solid rgba(201, 160, 92, 0.35); box-shadow: 0 8px 22px rgba(0,0,0,0.16); background-color: #171412; }
+    .story-hero-art img { width: 100%; height: auto; max-height: 380px; object-fit: contain; display: block; }
+    .reading-text { font-family: var(--font-body); font-size: var(--read-size, 1.05rem); line-height: 1.9; text-align: justify; white-space: pre-line; }
+    .reading-source-badge { margin-top: 1.8rem; padding-top: 1rem; border-top: 1px dashed rgba(201, 160, 92, 0.4); font-family: var(--font-body); font-size: 0.88rem; font-style: italic; opacity: 0.88; }
+    
+    .empty-search { text-align: center; padding: 3.5rem 1rem; background: var(--card-bg); border: 1px dashed var(--card-border); border-radius: 12px; color: var(--card-muted); font-family: var(--font-title); font-size: 1.45rem; }
+
+    
+    /* FEEDBACK SECTION (Derste öğrenilen kodların entegrasyonu) */
+    .feedback-box {
+      background: var(--box-bg);
+      border: 1px solid var(--box-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      text-align: center;
+    }
+    .feedback-box h2 {
+      font-family: var(--font-title);
+      color: var(--gold-main);
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    
+    .feedback-form {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .feedback-form input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .feedback-form input {
+      padding: 0.6rem 1rem;
+      font-family: var(--font-body);
+      border: 1px solid var(--deck-border);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f0f5fa;
+      outline: none;
+      margin-right: 0.5rem;
+      width: 200px;
+    }
+    .feedback-form input:focus { border-color: var(--firuze-main); }
+    #feedbackResult {
+      margin-top: 1rem;
+      font-family: var(--font-title);
+      font-size: 1.2rem;
+      color: var(--text-main);
+    }
+    .footer-btn {
+      background: transparent; border: 1px solid var(--btn-border); color: var(--text-main);
+      padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer; font-family: var(--font-body);
+      margin-top: 1rem;
+    }
+    .footer-btn:hover { background: rgba(47, 178, 188, 0.16); }
+
+    /* COMPACT BIBLIOGRAPHY BOX */
+    .bib-box {
+      background: var(--box-bg);
+      border: 1px solid var(--box-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      margin-top: 4rem;
+    }
+    .bib-box h2 {
+      font-family: var(--font-title);
+      color: var(--gold-main);
+      font-size: 1.8rem;
+      border-bottom: 1px dashed var(--box-border);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .bib-list {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .bib-item {
+      padding: 0.8rem;
+      background: rgba(0,0,0,0.2);
+      border-left: 2px solid var(--tezhip-gold);
+      border-radius: 0 6px 6px 0;
+    }
+    .bib-item strong { color: var(--text-main); font-family: var(--font-title); font-size: 1.1rem; display: block; margin-bottom: 3px;}
+
+    footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; }
+    
+    @media(max-width: 768px) {
+      .controls-deck { flex-direction: column; align-items: stretch; padding: 0.8rem; }
+      .search-wrap { flex: none; width: 100%; }
+      .btn-actions { justify-content: space-between; }
+      .tale-summary-box { flex-direction: column; align-items: flex-start; padding: 1.1rem; }
+      .btn-read-toggle { width: 100%; text-align: center; margin-top: 0.5rem; }
+      .bib-list { grid-template-columns: 1fr; }
+      .hero-fullscreen, .content-area { background-attachment: scroll; }
+      .reading-viewport { padding: 1.6rem 1.3rem; }
+      .word-box { padding: 1.5rem 1rem; }
+      .tale-card, .word-box { scroll-margin-top: 9.5rem; }
+      .word-row { grid-template-columns: 8.6rem 1fr; gap: 0.5rem; padding: 0; }
+      .reading-content-scroll { padding-right: 0.6rem; }
+      .reading-text { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+  
+    /* YILDIZ İMLEÇ: sayfanın her yerinde aynı, renk değiştirmez */
+    *, *::before, *::after { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%23f3c267" stroke="%23b8822d" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>') 12 12, auto !important; }
+
+  
+    /* SES KONTROL BUTONU */
+    .audio-btn {
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      color: var(--text-main);
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .audio-btn:hover { background: rgba(47, 178, 188, 0.16); }
+    .audio-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+  </style>
+</head>
+<body>
+
+  <header class="hero-fullscreen">
+    <h1>Türk Masalları</h1>
+    <p>Geleneksel sözlü anlatı mirasımızın kaynak metinlerle derlenmiş seçkin masal külliyatı.</p>
+  </header>
+
+  <main class="content-area">
+    <div class="wrapper">
+      
+      <!-- CONTROLS DECK -->
+      <nav class="controls-deck">
+        <div class="search-wrap">
+          <button class="umay" id="umay" data-wiki="Umay" title="Umay Ana kimdir?" aria-label="Umay Ana kimdir?">
+            <svg viewBox="0 0 140 160" aria-hidden="true">
+              <g class="umay-body">
+                <!-- Kanatlar -->
+                <g class="umay-wing sol">
+                  <path d="M56 104 C38 82 16 78 3 86 C5 95 10 100 17 102 C11 104 9 108 10 113 C16 118 23 118 29 117 C27 121 28 125 31 128 C42 129 52 122 58 114 Z" fill="#2fb2bc"/>
+                  <path d="M55 107 C42 92 28 88 14 90 C20 98 30 99 38 102 C32 105 27 108 22 111 C34 114 46 114 55 112 Z" fill="#d7f5f4"/>
+                </g>
+                <g class="umay-wing sag">
+                  <path d="M84 104 C102 82 124 78 137 86 C135 95 130 100 123 102 C129 104 131 108 130 113 C124 118 117 118 111 117 C113 121 112 125 109 128 C98 129 88 122 82 114 Z" fill="#2fb2bc"/>
+                  <path d="M85 107 C98 92 112 88 126 90 C120 98 110 99 102 102 C108 105 113 108 118 111 C106 114 94 114 85 112 Z" fill="#d7f5f4"/>
+                </g>
+                <!-- Kaftan -->
+                <path d="M58 96 C50 114 43 136 40 154 Q70 163 100 154 C97 136 90 114 82 96 Z" fill="#b3202a"/>
+                <path d="M65 97 L62 158 Q70 159.5 78 158 L75 97 Z" fill="#f3e3c0"/>
+                <path d="M70 108 l5 6 -5 6 -5 -6 Z M70 126 l5 6 -5 6 -5 -6 Z M70 144 l5 6 -5 6 -5 -6 Z" fill="#0b7078"/>
+                <path d="M41 148 Q70 158 99 148 L100 154 Q70 163 40 154 Z" fill="#dfa84a"/>
+                <!-- Baş: imlece doğru hafifçe döner -->
+                <g id="umayHead">
+                  <path d="M32 58 C30 24 110 24 108 58 L108 84 C108 98 96 100 92 92 L48 92 C44 100 32 98 32 84 Z" fill="#e9eef5"/>
+                  <!-- Örgüler -->
+                  <g fill="#e9eef5" stroke="#b9c5d6" stroke-width="1.5">
+                    <ellipse cx="37" cy="92" rx="8" ry="8"/><ellipse cx="36" cy="105" rx="7" ry="8"/><ellipse cx="37" cy="117" rx="6" ry="7"/>
+                    <ellipse cx="103" cy="92" rx="8" ry="8"/><ellipse cx="104" cy="105" rx="7" ry="8"/><ellipse cx="103" cy="117" rx="6" ry="7"/>
+                  </g>
+                  <circle cx="37" cy="125" r="4" fill="#b3202a"/><circle cx="103" cy="125" r="4" fill="#b3202a"/>
+                  <ellipse cx="70" cy="67" rx="33" ry="30" fill="#fbdcc3"/>
+                  <!-- Kâkül -->
+                  <path d="M36 66 C36 38 58 36 70 38 C82 36 104 38 104 66 C98 60 94 54 92 48 C86 54 78 56 70 47 C62 56 54 54 48 48 C46 54 42 60 36 66 Z" fill="#f6f8fb"/>
+                  <!-- Üç dilimli taç -->
+                  <path d="M40 40 L36 18 L54 29 L70 6 L86 29 L104 18 L100 40 Q70 30 40 40 Z" fill="#dfa84a" stroke="#b8822d" stroke-width="1.5" stroke-linejoin="round"/>
+                  <circle cx="70" cy="24" r="4.5" fill="#2fb2bc"/><circle cx="49" cy="32" r="2.8" fill="#b3202a"/><circle cx="91" cy="32" r="2.8" fill="#b3202a"/>
+                  <!-- Yüz -->
+                  <g id="umayFace">
+                    <ellipse cx="48" cy="80" rx="6" ry="3.5" fill="#f29c94" opacity="0.75"/><ellipse cx="92" cy="80" rx="6" ry="3.5" fill="#f29c94" opacity="0.75"/>
+                    <g class="umay-eye"><ellipse cx="56" cy="69" rx="8" ry="9.5" fill="#fff"/><g class="umay-pupil"><circle cx="56" cy="70" r="5.5" fill="#173b46"/><circle cx="58" cy="67.5" r="2" fill="#fff"/></g></g>
+                    <g class="umay-eye"><ellipse cx="84" cy="69" rx="8" ry="9.5" fill="#fff"/><g class="umay-pupil"><circle cx="84" cy="70" r="5.5" fill="#173b46"/><circle cx="86" cy="67.5" r="2" fill="#fff"/></g></g>
+                    <path d="M47.5 64 Q55 56.5 64 62.5 M76 62.5 Q85 56.5 92.5 64" fill="none" stroke="#3a2b2b" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M64 84 Q70 90 76 84" fill="none" stroke="#a8323a" stroke-width="2.4" stroke-linecap="round"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </button>
+          <input type="text" id="searchInput" placeholder="Masal başlığında ara..." aria-label="Masal başlığında ara" oninput="searchByTitle()">
+        </div>
+        <div class="btn-actions">
+          <button class="ctrl-btn btn-select" onclick="chooseRandomTale()">Masal Seç</button>
+          <button class="audio-btn" id="audioToggleBtn" onclick="toggleAudio()" title="Müziği Aç / Kapat">
+            <svg id="audioIcon" viewBox="0 0 24 24">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <button class="theme-btn" id="nightModeBtn" onclick="toggleTheme()" title="Gece / Gündüz Modu">
+            <svg id="themeIcon" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- TALES CARDS (Vertical Stack) -->
+      <div class="cards-container" id="cardsContainer">
+        <!-- Cards injected here -->
+      </div>
+      <div class="empty-search" id="emptySearch" hidden>Aradığınız başlığa uygun masal bulunamadı.</div>
+
+      <!-- MASALLARIN SÖZ HAZİNESİ (Colab'daki metin analizinin sonuçları) -->
+      <section class="word-box" id="wordBox">
+        <h2>Masalların Söz Hazinesi</h2>
+        <p>Dokuz masalda en çok geçen sözler. Büyük yazılanlar daha sık geçer; birini seçip hangi masallarda yaşadığını görün.</p>
+        <div class="word-cloud" id="wordCloud"></div>
+        <div class="word-detail" id="wordDetail" aria-live="polite"></div>
+      </section>
+
+      <!-- COMPACT BIBLIOGRAPHY BOX -->
+      <section class="bib-box">
+        <h2>Kaynakça</h2>
+        <div class="bib-list" id="bibList">
+          <!-- Bibliography text injected here -->
+        </div>
+      </section>
+
+      <!-- OKUR DEFTERİ (Derste öğrenilen Input/Alert/TextContent mantığı) -->
+      <section class="feedback-box">
+        <h2>Okur Defteri</h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem;">Masal diyarımıza adınızı bırakın.</p>
+        <div class="feedback-form">
+          <input type="text" id="visitorName" placeholder="Adınızı giriniz...">
+          <button class="ctrl-btn" id="btnFeedback">Kaydet</button>
+        </div>
+        <p id="feedbackResult"></p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- VİKİPEDİ BİLGİ PENCERESİ (API sonucu burada gösterilir) -->
+  <dialog class="wiki-dialog" id="wikiDialog" aria-labelledby="wikiTitle">
+    <div class="wiki-head">
+      <h2 id="wikiTitle"></h2>
+      <button class="tool-btn" id="wikiClose">Kapat</button>
+    </div>
+    <div class="wiki-body" id="wikiBody" aria-live="polite"></div>
+  </dialog>
+
+  <footer>
+    <p>Türk Masalları Derlemesi — Geleneksel Sözlü Edebiyat Araştırma Portalı</p>
+    <br>
+    <button class="footer-btn" id="btnRepo">GitHub Deposuna Git</button>
+
+  </footer>
+
+  <script>
+    const tezhipSVG = `
+      <svg class="tezhip-corner tezhip-tl" viewBox="0 0 40 40" fill="currentColor">
+        <path d="M2,2 L18,2 C18,7 15,12 12,15 C9,18 4,18 2,18 Z" opacity="0.4"/>
+        <path d="M2,2 L2,24 C5,21 8,16 11,13 C14,10 19,8 24,2 Z" opacity="0.6"/>
+        <path d="M2,2 L32,2 C28,6 20,8 16,12 C12,16 8,24 2,32 Z"/>
+        <circle cx="8" cy="8" r="2.5"/>
+      </svg>
+      <svg class="tezhip-corner tezhip-tr" viewBox="0 0 40 40" fill="currentColor">
+        <path d="M2,2 L18,2 C18,7 15,12 12,15 C9,18 4,18 2,18 Z" opacity="0.4"/>
+        <path d="M2,2 L2,24 C5,21 8,16 11,13 C14,10 19,8 24,2 Z" opacity="0.6"/>
+        <path d="M2,2 L32,2 C28,6 20,8 16,12 C12,16 8,24 2,32 Z"/>
+        <circle cx="8" cy="8" r="2.5"/>
+      </svg>
+      <svg class="tezhip-corner tezhip-bl" viewBox="0 0 40 40" fill="currentColor">
+        <path d="M2,2 L18,2 C18,7 15,12 12,15 C9,18 4,18 2,18 Z" opacity="0.4"/>
+        <path d="M2,2 L2,24 C5,21 8,16 11,13 C14,10 19,8 24,2 Z" opacity="0.6"/>
+        <path d="M2,2 L32,2 C28,6 20,8 16,12 C12,16 8,24 2,32 Z"/>
+        <circle cx="8" cy="8" r="2.5"/>
+      </svg>
+      <svg class="tezhip-corner tezhip-br" viewBox="0 0 40 40" fill="currentColor">
+        <path d="M2,2 L18,2 C18,7 15,12 12,15 C9,18 4,18 2,18 Z" opacity="0.4"/>
+        <path d="M2,2 L2,24 C5,21 8,16 11,13 C14,10 19,8 24,2 Z" opacity="0.6"/>
+        <path d="M2,2 L32,2 C28,6 20,8 16,12 C12,16 8,24 2,32 Z"/>
+        <circle cx="8" cy="8" r="2.5"/>
+      </svg>
+    `;
+
+    const tales = [
+      {
+        id: 1,
+        title: "İnatçı Horoz",
+        imageName: "inatçı horoz..jpeg",
+        imageClean: "inatçı horoz..jpeg",
+        
+        excerpt: "Büyüklerin tecrübelerine kulak asmayıp kibriyle ormanın kuytularına dalan ve tilkinin tuzağına düşen inatçı horozun ibret dolu öyküsü.",
+        source: "Az Gittik Uz Gittik — Pertev Naili Boratav (İmge Kitabevi, 1992)",
+        fullStory: `Bir varmış, bir yokmuş; evvel zaman içinde, kalbur saman içinde, cinler cirit oynarken eski hamam içinde... Develer tellal iken, pireler berber iken, ben dedemin beşiğini tıngır mıngır sallar iken...
+
+Geniş bir ovanın eteğinde, ulu kavakların gölgelediği huzurlu bir köy varmış. Bu köyün yeşil çimenli avlularında sabahın seherinde neşeyle öten, rengârenk tüyleri pırıl pırıl parıldayan genç bir horoz yaşarmış. Gelgelelim bu horozun öyle bir huyu varmış ki akıllara ziyan: İnatçılıkta üstüne yokmuş! Ne laf dinler, ne büyüklerin öğüdüne kulak asar, sabahları vaktinden evvel ötüp köyün ahalisini uykusundan edermiş.
+
+Köyün ak sakallı dedeleri ve nice kışlar görmüş tecrübeli anaç tavukları onu sık sık uyarır: 'Oğul, gençsin, heveslisin lakin kibrine mağlup olma. Köyün sınırından öteye, o sık ormanın derinliklerine adım atma! Orada nice kurnaz tilkiler, aç kurtlar pusu kurmuştur; senin gibi tüyleri gösterişli toy delikanlıları bir lokmada yutuverirler' derlermiş.
+
+Bizim inatçı horoz ise göğsünü kabartır, kanatlarını çırparak alay edermiş: 'Sizler yaşlanmışsınız, korkak olmuşsunuz! Benim keskin gagam, çelik gibi mahmuzlarım var. Tilki de kimmiş, kurt da neymiş? Karşıma çıkan olursa aklını başından alırım!'
+
+Günün birinde, güneş tepeye yükselirken horoz inadına yenik düşmüş. Çitin üzerinden bir hamlede atlamış; çoban köpeği Karabaş'ın uyuduğu anı kollayıp ormanın gölgeli, tekinsiz patikasına dalmış. Biraz böcek kovalamış, biraz serin pınarlardan su içmiş ve kendi kendine: 'Gördünüz mü korkak ihtiyarlar, işte buradayım ve bana hiçbir şey olmadı!' diye kasılmış.
+
+Tam bu sırada, çalıların arkasından onu pürdikkat süzen kurnaz bir kızıl tilki belirivermiş. Tilki, horozun saflığını ve kibrini hemen sezip yumuşacık bir sesle söze başlamış: 'Selam sana ey sesinin güzelliği Kaf Dağı'na kadar ulaşan beyzade! Hünkarımız bir ferman buyurdu; artık kurdun kuzuyla, tilkinin horozla barış içinde yaşayacağı ilan olundu. İn aşağı şu daldan da dostluğumuzun şerefine kucaklaşalım.'
+
+İnatçı horoz bir an övünçten sarhoş olmuş, neredeyse tilkinin kollarına atılacakmış. Ancak tilkinin gözlerindeki açlık ışıltısını ve arkasında gizlediği pençelerini görünce köydeki ihtiyarların ikazı bir şimşek gibi zihninde çakmış! 'Eyvah!' demiş, 'Büyüklerin sözünü çiğnedim, tuzağa düştüm!'
+
+Fakat horoz da can havliyle kurnazlığa başvurmuş: 'Ne mutlu bu fermana ey tilki kardeş! Bak, köyün çoban köpekleri de bu kutlu haberi kutlamak için koşarak arkandan geliyorlar, birlikte sarılalım!' demiş. Tilki köpek lafını duyar duymaz kulaklarını dikmiş, can korkusuyla arkasına bile bakmadan ormanın derinliklerine kaçıp kaybolmuş.
+
+Horoz kanatlarını delice çırparak soluk soluğa köyün avlusuna geri dönmüş. Çitin ardına sığındığında ayakları titriyor, yüreği ağzında atıyormuş. O günden sonra inadı tamamen bırakmış; bilge ihtiyarların ve usta tavukların sözünü bir nasihat küpesi gibi kulağına takmış, vaktinde ötüp köyün en saygılı horozu olmuş.`
+      },
+      {
+        id: 2,
+        title: "Keloğlan ile Köse",
+        imageName: "keloğlan ve köse.jpeg",
+        imageClean: "keloğlan ve köse.jpeg",
+        
+        excerpt: "Halkı türlü hilelerle sömüren kurnaz köseye karşı, Keloğlan'ın sabır ve ince zekâsıyla kurduğu unutulmaz adalet imtihanı.",
+        source: "Keloğlan Masalları — Tahir Alangu (Yapı Kredi Yayınları, 2014)",
+        fullStory: `Bir varmış, bir yokmuş; evvel zaman içinde, kalbur saman içinde... Masal masal maniki, kulağı dolu paniki. Masal masal matitas, çorba kaynar, taş basar; Keloğlan'ın aklı hem hileyi hem dağı aşar...
+
+Uzak diyarların birinde, saçından eser olmayan, anacığının bir tanesi kel kafalı bir delikanlı yaşarmış. Adına Keloğlan derlermiş. Fakir mi fakir bir kulübede yaşarlar, bir tas tarhana çorbasına şükrederlermiş. Bu memleketin yakınında ise kurnazlığı dillere destan, yüzünde bir tel sakal bitmemiş hilekâr bir Köse peydah olmuş. Köse köy köy dolaşır, saf köylüleri kendine uydurduğu akıl almaz şartlarla hizmetkâr yapar; sonra da hakkını vermeden kapı dışarı edermiş.
+
+Köse'nin bir şartı varmış: 'Benimle pazarlık eden kimse asla öfkelenmeyecek, kaşını çatmayacak, sesini yükseltmeyecektir. Kim öfkelenirse sırtından bir şerit deri yüzülecek ve yüz altın borçlu kalacaktır. Yok eğer ben öfkelenirsem, o kişi benim bütün varlığımı alacaktır.' Nice delikanlılar sabredemeyip canından bezmiş, Köse'ye boyun eğmiş.
+
+Bu zulmü duyan Keloğlan'ın gayret damarı kabarmış. İhtiyar anacığının dizine baş koyup: 'Anacığım, hakkını helal et; ben bu zalim Köse'nin elinden halkın ahını almaya gidiyorum' demiş. Heybesine biraz kuru ekmek koyup yola düşmüş.
+
+Keloğlan Köse'nin çiftliğine varıp kapıyı çalmış. Köse karşısında çelimsiz, kel kafalı bir garip görünce içinden bıyık altından gülmüş: 'Bak hele, bir avanak daha ayağıma geldi!' demiş ve meşhur şartını saymış. Keloğlan tebessümle: 'Kabulümdür Köse Ağa, ama unutma; öfkelenmek yok!' demiş.
+
+Ertesi sabah Köse, Keloğlan'ı sınamak için: 'Al şu yüz koyunu dağa götür; koyunlar akşam geri gelecek ama kuyrukları bende kalacak!' demiş. Keloğlan hiç itiraz etmemiş, koyunları ormana götürmüş. Kasabın birine rastlayıp koyunları iyi bir fiyata satmış, yalnızca kuyruklarını kesip torbaya koymuş. Akşam üzeri çiftliğe dönüp çamurlu bir bataklığın içine kuyrukları saplamış.
+
+Köse'ye koşup: 'Aman Köse Ağa, koyunlar öyle hızlı su içtiler ki hepsi bataklığa gömüldü, bak sadece kuyrukları görünüyor!' demiş. Köse bataklığa koşup bir kuyruğu asılmış, kuyruk elinde kalınca çılgına dönmüş; kan ter içinde bataklığa saplanmış. Tam ağzını açıp 'Bre zındık!' diyecek olmuş ki Keloğlan sırıtarak: 'Aman Köse Ağa, sakın öfkelenme, yoksa şart bozulur!' demiş. Köse dişlerini sıkıp: 'Yok canım, öfkelenmedim' diyebilmiş.
+
+İkinci gün Köse intikam almak için Keloğlan'ı devasa bir tarlayı tek başına sürmeye yollamış. Keloğlan tarladaki iki öküzü komşu köylülere hediye etmiş, sabanın kolunu kırıp gölgede yatıp uyumuş. Köse akşama doğru gelip durumu görünce saçını başını yolacak hale gelmiş, mosmor kesilmiş: 'Benim koca öküzlerim nerede, tarlayı niye sürmedin!' diye haykırmış.
+
+Keloğlan istifini bozmadan: 'Ağam, öküzler tarlayı çok yorgun sürüyordu, ben de onları hayır duası almak için gariplere bağışladım. Sen bana sakın öfkelendim deme ha!' deyince Köse'nin damarları çatlayacak gibi olmuş ama yüz altını kaybetmemek için zorla yutkunmuş.
+
+Üçüncü gece Köse karısıyla gizli bir plan yapmış: 'Bu Keloğlan beni mahvedecek! Gece o samanlıkta uyurken samanlığı ateşe verelim, bu dertten kurtulalım.' Keloğlan bu fısıltıyı pencere kenarından duymuş. Gece olunca samanlıktan çıkmış, Köse'nin en kıymetli ipek yorganını alıp yerine koca bir kütük koymuş; kendisi de bahçedeki dut ağacının tepesine tünemiş.
+
+Gece yarısı Köse samanlığı ateşe verip sevinçle ellerini ovuşturmuş. Sabahleyin Keloğlan'ı ağacın altında bağdaş kurmuş neşeyle kaval çalarken görünce Köse'nin aklı başından gitmiş! Gözleri yuvalarından fırlamış, ağzından köpükler saçarak: 'Yetti artık bre melun! Sen insan değil şeytansın! Canın da batsın, şartın da batsın, servetim de batsın!' diye avazı çıktığı kadar bağırmış.
+
+Keloğlan ayağa kalkmış, kadıya ve köy halkına seslenmiş: 'Ey ahali, şahit olun! Köse ağzıyla öfkelendiğini ikrar etti!' Kadı Köse'nin bütün haksız kazancını, altınlarını ve çiftliğini Keloğlan'a hükmetmiş. Keloğlan altınları köylülere hakça paylaştırmış, anacığını saray gibi bir eve yerleştirmiş ve ömrünün sonuna kadar doğruluk ve adaletle yaşamış.`
+      },
+      {
+        id: 3,
+        title: "Padişahın Üç Oğlu",
+        imageName: "padişahın üç oğlu.jpeg",
+        imageClean: "padişahın üç oğlu.jpeg",
+        
+        excerpt: "Padişahın tahtını emanet edeceği bilge evladı ararken düzenlediği sınav ve altının değil adaletin mülke temel oluşunun destanı.",
+        source: "Billur Köşk Masalları — Theodor Menzel / Tahir Alangu (MEB Yayınları)",
+        fullStory: `Bir varmış, bir yokmuş; evvel zaman içinde bir ulu padişah varmış. Bu padişah adaletle hükmeder, memleketinde kurttan kuzuya herkes emniyet içinde yaşarmış. Gel zaman git zaman, padişahın saçlarına karlar yağmış, beli bükülmüş. Tahtını ve tacını emanet edeceği üç tane yiğit şehzadesi varmış ama hangisinin tahta daha layık olduğunu bir türlü kestiremezmiş.
+
+Bir gün üç şehzadesini huzuruna çağırmış, ellerine som altından yapılmış birer yay ve okluk vermiş: 'Oğullarım,' demiş, 'Gidin sarayın en yüksek burcuna çıkın. Her biriniz birer ok fırlatın. Okunuz nereye düşerse o yöne gidecek, bana bu memleketin bekasını ve nizamını sağlayacak en kıymetli hazineyi bulup getireceksiniz. Kim en hayırlı emanetle dönerse, tacım ve tahtım onundur.'
+
+Şehzadeler sarayın burcuna çıkmışlar. Büyük şehzade yayını gerip oku batıya fırlatmış; ortanca şehzade doğuya salmış; en küçük şehzade ise oku gökyüzünün en yüksek katına, güneydeki çorak ve ıssız dağlara doğru bırakmış. Üçü de atlarına binip oklarının ardınca yola revan olmuşlar.
+
+Büyük şehzade okunu zengin bir ticaret kervanının konağında bulmuş. Kervancıbaşı ona sandıklar dolusu Frenk altını, inci kolyeler, pırlantalar ve som zümrütler sunmuş. Büyük şehzade: 'Bundan daha kıymetli hazine mi olur? Padişahlık altınla kurulur!' diyerek saraya dönmüş.
+
+Ortanca şehzade okunu çelik döven demircilerin ve silah ustalarının kalesinde bulmuş. Oradaki ustalar ona ejderha zırhları, keskin Şam kılıçları ve binlerce cenk mızrağı vermiş. Ortanca şehzade: 'Memleket ancak kılıcın keskinliği ve ordunun heybetiyle yönetilir!' diyerek ordusuyla gururlanıp dönmüş.
+
+Küçük şehzade ise okunu araya araya çorak bir ovanın ortasındaki yıkık dökük bir köy kulübesinde bulmuş. Kulübede ak saçlı bir derviş ile yoksul köylüler toplanmış, aralarındaki bir arazi kavgasını hakkaniyetle çözmeye çalışıyorlarmış. Derviş şehzadeyi görünce: 'Hoş geldin oğul, senin okun bizim adalet divanımızın ortasına düştü' demiş.
+
+Küçük şehzade günlerce o köyde kalmış. Köylülerin derdini dinlemiş, açları doyurmuş, haksızlığa uğrayanın hakkını zalimden alıp mazluma vermiş. Yola çıkacağı gün derviş ona ne altın ne kılıç vermiş; yalnızca üzerinde halkın kendi mührü bulunan, adaletin ve vicdanın ilkelerini yazan bir ahitname sunmuş: 'Bu kâğıt altından ağırdır, kılıçtan keskindir oğul; bunu babana götür' demiş.
+
+Üç şehzade sarayda padişahın huzuruna çıkmışlar. Büyük şehzade yerlere kadar eğilip altın sandıklarını açmış: 'Babacığım, hazineni ağzına kadar doldurdum!' demiş. Padişah bakmış, iç çekmiş: 'Altın çabuk tükenir oğul, hırsız çalar, güve yer.'
+
+Ortanca şehzade kılıçları ve zırhları sermiş: 'Babacığım, dünyayı titretecek silahlar getirdim!' demiş. Padişah başını sallamış: 'Zulümle çekilen kılıç gün gelir sahibini biçer oğul; kılıçla alınan toprak adalet olmazsa elde kalmaz.'
+
+Sıra küçük şehzadeye gelmiş. Küçük şehzade dervişin emanet ettiği ahitnameyi babasının dizleri dibine koymuş: 'Babacığım, ben ne altın buldum ne kılıç. Ben halkın sinesindeki adaleti, mazlumun duasını ve helal lokmanın bereketini getirdim. Bir mülkü ayakta tutan tek hazine adalettir.'
+
+Padişah gözyaşları içinde tahtından inmiş, küçük şehzadeyi alnından öpmüş: 'İşte benim hakiki varisim! Adalet mülkün temelidir; adil olmayan padişahın ne altını fayda verir ne askeri.' Küçük şehzade tahta oturmuş, memleketi kırk yıl adalet ve refah içinde yönetmiş.`
+      },
+      {
+        id: 4,
+        title: "Kırk Kız",
+        imageName: "kırk kız.jpeg",
+        imageClean: "kırk kız.jpeg",
+        
+        excerpt: "Kaf Dağı'nın ardındaki devlerin büyüsüyle ayrılan kırk kız kardeşin birbirlerine duydukları sarsılmaz sadakatle tüm tılsımları çözüşü.",
+        source: "Kırk Bir Masal — Eflatun Cem Güney (Atatürk Kültür Merkezi Yayınları, 2010)",
+        fullStory: `Bir varmış, bir yokmuş; evvel zaman içinde, kalbur saman içinde... Masal biter, söz kalır; muhabbet biter, köz kalır. Kırk kızların vefası nesiller boyu dillerde iz kalır...
+
+Eski çağlarda, gök kubbenin altında güllük gülistanlık bir ülkede bir hükümdarın kırk tane dünya güzeli kızı varmış. Bu kızlar öyle terbiyeli, öyle birbirine düşkünmüş ki sanki kırk ayrı beden değil, tek bir candan ibaretmişler. Birinin parmağına diken batsa, otuz dokuzunun birden yüreği sızlarmış. El işini birlikte yapar, sazı birlikte çalar, sarayın bahçesinde bülbülleri kıskandıracak nağmeler söylerlermiş.
+
+Ne var ki Kaf Dağı'nın ardında yaşayan yedi başlı bir ifrit bu kardeşlerin saadetini ve birliğini kıskanmış: 'Ben bunların arasına öyle bir nifak sokayım ki birbirlerinin adını dahi anmasınlar!' demiş. Gece yarısı sarayın üzerine kurşun rengi kara bir duman salmış ve kırk kızı uykularında alıp fırtınayla dünyanın kırk ayrı bucağına fırlatmış. Üstelik üzerlerine öyle ağır bir tılsım bağlamış ki; kim kendi canını düşünüp kardeşini aramazsa taş kesilecekmiş.
+
+Kızların en küçüğü olan Gülperi, gözlerini ıssız, fırtınalı bir dağ başında açmış. Rüzgâr uğulduyor, çakallar uluyormuş. Gülperi ağlayıp sızlanmak yerine ellerini semaya açmış: 'Kardeşlerim neredeyse ben de oraya gideceğim; kırkımız bir araya gelmedikçe bu baş bana haramdır!' demiş.
+
+Ayağına demir çarık giymiş, eline demir asa almış; az gitmiş, uz gitmiş, dere tepe düz gitmiş. Altı ay bir güz gitmiş; bir de dönüp ardına bakmış ki bir arpa boyu yol gitmiş... Yolda susuz bir ceylana su vermiş, ceylan ona kılını armağan etmiş; ateşe düşen bir karınca beyini kurtarmış, karınca ona kanadını vermiş.
+
+Gülperi bu hayvan dostlarının yardımıyla sarp dağları aşmış, kız kardeşlerini birer birer aramaya koyulmuş. Kimi bir devin mağarasında esir imiş, kimi kör bir kuyunun başında çaresiz... Gülperi kardeşlerinin elinden tutmuş; 'Biz biriz, kırkımız bir fidanın kırk dalıyız' diyerek hepsini ardına takmış. Otuz dokuzuncu kardeşi de bulduklarında devlerin ifriti gök gürültüsüyle karşılarına dikilmiş: 'Durun bre cüceler! Kırkıncı kızı asla bulamayacaksınız, o benim tılsımlı sarayımda mermer bir heykele dönüştü!' diye haykırmış.
+
+Kırkıncı kız Gülperi'nin ikizi Ayperi imiş. Gülperi korkusuzca ifritin karşısına dikilmiş: 'Sen taş kalbinle sevgiyi ve vefayı bilemezsin! Kırkımızın yüreği tek atar; bizim sevgimizin ateşi senin mermerini de eritir, tılsımını da bozar!' Kızların hepsi el ele tutuşmuş, tek bir yürek olup gözyaşlarıyla dua etmişler.
+
+O anda devin sarayı temelinden sarsılmış; mermer heykel çatlayıp içinden Ayperi sağ salim çıkmış! İfritin büyüsü bozulup rüzgârda kül olup gitmiş. Kırk kız birbirine sarılıp memleketlerine dönmüşler; ülkede kırk gün kırk gece şenlik kurulmuş.`
+      },
+      {
+        id: 5,
+        title: "Akıllı Köylüler",
+        imageName: "akıllı köylüler.jpeg",
+        imageClean: "akıllı köylüler.jpeg",
+        
+        excerpt: "Halka zulmedip imkânsız şartlar koşan kurnaz vezire karşı, köylülerin el birliğiyle gösterdiği kıvrak halk zekâsının zaferi.",
+        source: "Türk Halk Masalları — Naki Tezel (Akçağ Yayınları, 2001)",
+        fullStory: `Bir varmış, bir yokmuş; evvel zaman içinde bir krallıkta halktan akıl almaz vergiler toplayan, kibri dağları aşmış zalim bir vezir varmış. Bu vezir padişahın gözünü boyar, köylünün ambarındaki son buğday tanesine kadar el koyarmış. Köylüler vezirin adını duyunca ocaklarını söndürür, kapılarını kilitlermiş.
+
+Günün birinde vezir, dağ eteğindeki Akpınar köyünün vergisini az bulmuş ve köylüye ceza kesmek için şeytani bir bahane aramış. Köyün muhtarını ve aksakallarını huzuruna çağırtıp ferman buyurmuş: 'Önümüzdeki cuma gününe kadar bana konuşan, her suale cevap veren canlı bir taş bulup getireceksiniz! Şayet getiremezseniz köyünüzün bütün tarlalarını, bağlarını ve bahçelerini elinizden alıp hepinizi zindana attıracağım!'
+
+Muhtar ve köylüler dövüne dövüne köye dönmüşler: 'Yahu taş hiç konuşur mu? Vezir bizi kökümüzden kazımak için bu oyunu kurdu!' diye kara kara düşünmeye başlamışlar. Köyün kahvesinde matem havası eserken, köyün koyunlarını güden genç bir çoban öne çıkmış. Çoban: 'Korkmayın ağalarım, vezirin kibri onun basiretini bağlamıştır. Siz bana güvenin, cuma günü veziri köyün girişinde karşılayın ve onu Yüksek Yarıklara götürün' demiş.
+
+Cuma sabahı vezir atlılarıyla, borazanlarıyla böbürlenerek köye girmiş: 'Hani nerede benim konuşan taşım? Yoksa tarlalarınızdan vaz mı geçtiniz bre densizler!' diye gürlemiş. Muhtar hürmetle eğilmiş: 'Vezir Hazretleri, taşımız hazırdır. Lakin öyle ulu, öyle kerametli bir taştır ki ayağınıza gelemez; siz lütfedip onun divanına varmalısınız.'
+
+Vezir merak ve kibirle ordusunu peşine takıp köyün arkasındaki iki yanı göğe uzanan yalçın kayalıkların, derin kanyonun kenarına gelmiş. Çoban kanyonun karşısındaki devasa dik kayayı işaret etmiş: 'İşte Vezir Hazretleri, konuşan taş oradadır. Ne sorarsan sor, sana hakikatle cevap verecektir!'
+
+Vezir inanmaz bir edayla kayaya doğru kükremiş: 'Bre taş, kimsin sen!' 
+Kanyondan bir saniye sonra gök gürültüsü gibi bir ses yankılanmış: 'KİMSİN SEN... SEN... EN!'
+Vezir şaşırmış, gözleri parlamış: 'Beni tanır mısın bre gafil!'
+Kaya aynı heybetle gürlemiş: 'BRE GAFİL... GAFİL... İL!'
+Vezir öfkeden kudurmuş: 'Sana haddini bildireyim mi!'
+Kaya meydan okurcasına haykırmış: 'BİLDİREYİM Mİ... Mİ... İ!'
+
+Vezir kayanın kendi sözlerini ona kat kat büyüterek haykırması karşısında dehşete kapılmış; dizlerinin bağı çözülmüş, 'Bu taş hakikaten konuşuyor ve benimle alay ediyor, bunun gazabından korkulur!' diyerek atını döndürdüğü gibi tozu dumana katarak kaçmış.
+
+Köylüler çobanı omuzlarına alıp bayram etmişler. Akıl ve birlik, kibri ve zulmü bir kez daha dize getirmiş.`
+      },
+      {
+        id: 6,
+        title: "Dev Anası",
+        imageName: "dev anası .jpeg",
+        imageClean: "dev anası .jpeg",
+        
+        excerpt: "Kaf Dağı'nın hiddetli deviyle kaba kuvvet yerine nezaket, hürmet ve merhametle köprü kuran cesur yiğidin destanı.",
+        source: "100 Soruda Türk Halk Edebiyatı — Pertev Naili Boratav (Gerçek Yayınevi, 1969)",
+        fullStory: `Bir varmış, bir yokmuş; evvel zaman içinde, Kaf Dağı'nın sisli eteklerinde ulu bir mağara varmış. Bu mağarada boyu minare kadar, dişleri kazma gibi, nefesi fırtına koparan koca bir Dev Anası yaşarmış. Adımıyla dağlar sarsılır, kükrediğinde gökteki kuşlar kanat çırpmayı unutup yere düşermiş. Etraftaki köyler onun korkusundan gece çıra dahi yakamazmış.
+
+O diyarlarda, hasta anacığına derman arayan yiğit bir delikanlı yaşarmış. Hekimler demişler ki: 'Ananın derdine çare ancak Kaf Dağı'nın tepesinde biten, Dev Anası'nın beklediği binbir derde deva Güneş Otu'dur. Lakin o dağa giden sağ dönmemiştir.'
+
+Delikanlı düşünmüş taşınmış: 'Anamın canı için ben bu başı feda ederim!' demiş. Kılıcını kuşanmış ama aklını da yanına almış. Günlerce tırmanıp devin mağarasının önüne varmış. Mağaranın önünde devasa kemikler yığılıymış. İçeriye baktığında Dev Anası'nı uyurken görmüş. Saçları birbirine dolanmış çalılar gibiymiş, tırnakları uzamış, üstü başı perişanmış.
+
+Delikanlı kılıcını kınına sokmuş: 'Kaba kuvvetle deve diş geçmez; hürmet kapıları açar' demiş. Sessizce içeri süzülmüş. Mağaranın köşesindeki fırından odun alıp yakmış, çorba kaynatmış, sonra da bir fildişi tarak bulup uyuyan Dev Anası'nın karmaşık saçlarını usulca, canını yakmadan taramaya başlamış.
+
+Dev Anası uyanmış, tam bir kükremeyle mağarayı çökertecekken başındaki tatlı okşamayı ve burnuna gelen mis gibi çorba kokusunu fark etmiş. Şaşkınlıkla gözlerini ovuşturmuş: 'Bre insanoğlu! Sen benden korkmaz mısın? Buraya gelenler kılıç sallar, ok atar; sen benim saçımı tarar, aşıma odun atarsın. Sen kimsin, ne dilersin?' demiş.
+
+Delikanlı yerlere kadar hürmetle eğilmiş: 'Ey koca anam! Ben hasta anama şifa olacak Güneş Otu'nu aramaya geldim. Gördüm ki senin de başın dertte, saçın düğümde; bir evlat gibi sana hizmet ettim. Canımı alacaksan da anama otu gönderdikten sonra al, boynum kıldan incedir' demiş.
+
+Dev Anası'nın asırlardır taşlaşmış olan yüreği bu içten sevgi ve hürmet karşısında eriyivermiş; gözünden değirmen taşı büyüklüğünde bir damla yaş yuvarlanmış: 'Bana şimdiye kadar herkes canavar gözüyle baktı; ilk defa bir insanoğlu bana ana dedi, hatırımı saydı' demiş. Mağaranın en gizli sandığını açıp altın yapraklı Güneş Otu'nu ve tılsımlı bir aynayı delikanlıya uzatmış: 'Al bunu oğul, anana tez yetiş. Bu ayna da sana yoldaş olsun; dara düşersen aynaya bak, ben imdadına gelirim.'
+
+Delikanlı dev anasının elini öpüp köyüne koşmuş, otu anasına içirip onu sağlığına kavuşturmuş. O günden sonra Dev Anası ile köylüler arasında barış bağı kurulmuş; sevginin dize getiremeyeceği hiçbir kuvvetin olmadığı cümle âleme ders olmuş.`
+      },
+      {
+        id: 7,
+        title: "Üç Nar",
+        imageName: "üç nar.jpeg",
+        imageClean: "üç nar.jpeg",
+        
+        excerpt: "Büyülü narların sırrını çözmek için sabrın çetin imtihanından geçen ve muradına ancak nefsini terbiye edince kavuşan şehzadenin masalı.",
+        source: "Billur Köşk Masalları — Tahir Alangu (Yapı Kredi Yayınları, 2015)",
+        fullStory: `Bir varmış, bir yokmuş; evvel zaman içinde, kalbur saman içinde... Masal söylerim nardan, haber veririm yardan; sabreden derviş kurtulurmuş her türlü zardan...
+
+Eski diyarların birinde, gönlüne aşk ateşi düşmüş bir şehzade yaşarmış. Şehzade rüyasında öyle bir güzel görmüş ki ne yemeden içmeden tat alır olmuş ne de saraylar ona sığar olmuş. Diyar diyar gezip derdine derman ararken, ak sakallı bir ulu dervişe rast gelmiş. Derviş şehzadenin halini görüp heybesinden sedef kakmalı bir kutu çıkarmış; kutunun içinden yakut gibi parıldayan üç tane iri nar vermiş.
+
+Derviş sıkı sıkıya tembihlemiş: 'Ey şehzade! Aradığın peri kızı bu narların içindedir. Ancak sana şartımdır: Bu narları yalnızca ulu bir akarsuyun kenarında, billur gibi bir pınarın başında keseceksin! Şayet susuz çölde açarsan nardan çıkan periler su ister; su bulamazlarsa göğe uçar giderler ve bir daha onları göremezsin. Sabrını takın, nefsine yenilme!'
+
+Şehzade narları bağrına basıp yola koyulmuş. Az gitmiş, uz gitmiş; kızgın güneşin kavurduğu uçsuz bucaksız bir kumluk sahraya düşmüş. Şehzadenin merakı öyle dayanılmaz bir hal almış ki dervişin sözünü unutuvermiş: 'Yahu bir tanesini şuracıkta açıversem ne çıkar?' demiş. Bıçağını çekip birinci narı yarmış.
+
+Narın içinden ayın on dördü gibi parıldayan bir peri kızı süzülmüş: 'Su! Bir damla su ver yiğidim!' diye inlemiş. Şehzade kırbasına bakmış, kupkuru! Bir damla su veremeyince peri kızı beyaz bir güvercin olup gökyüzüne kanat çırpmış, kaybolmuş. Şehzade dizlerini dövmüş ama nafile.
+
+Birkaç konak daha gitmiş, merak ve sabırsızlık yine yakasını bırakmamış: 'İkincisinde daha dikkatli olurum' diyerek ikinci narı da çatlatmış. Ondan ilkinden de güzel bir peri çıkmış; o da 'Su!' diye feryat etmiş. Su bulunamayınca o da uçup gitmiş. Şehzade hatasını anlamış, gözyaşlarına boğulmuş: 'Ben sabırsızlığım yüzünden iki canı heba ettim. Üçüncü narı su bulmadan asla açmayacağım!' diye yemin etmiş.
+
+Dudakları çatlamış, dili damağına yapışmış halde günlerce yürümüş. Nihayet ulu çınarların gölgelediği, buz gibi suları köpüren bir şelalenin başına varmış. Kana kana su içtikten sonra diz çöküp üçüncü narı hürmetle yarmış.
+
+Narın içinden öyle bir ahu gözlü peri kızı çıkmış ki güzelliği güneşi utandırırmış: 'Su!' demiş peri. Şehzade avuçlarıyla buz gibi pınar suyundan perinin dudaklarına sunmuş. Peri kızı suyu içince şehzadenin boynuna sarılmış: 'Beni bu narın zindanından ancak senin sabrın ve vefan kurtarabilirdi' demiş. 
+
+Şehzade peri kızını atının terkisine almış, memleketine götürmüş. Kırk gün kırk gece düğün yapmışlar; sabrın sonunun selamet olduğunu cümle âleme ilan etmişler.`
+      },
+      {
+        id: 8,
+        title: "Sihirli Elma",
+        imageName: "sihirli elma a.jpeg",
+        imageClean: "sihirli elma a.jpeg",
+        
+        excerpt: "Paylaşmanın bereketini ve açgözlülüğün helak ediciliğini simgeleyen tılsımlı elmanın sırrını çözen küçük şehzadenin hikâyesi.",
+        source: "Masallarımız — Eflatun Cem Güney (Kültür ve Turizm Bakanlığı Yayınları, 1988)",
+        fullStory: `Bir varmış, bir yokmuş; evvel zaman içinde, kalbur saman içinde... Masal başı mizan başı, elmadır gönül aşı; kim ki bencilce yerse dinmez gözünün yaşı...
+
+Büyük bir padişahın saray bağında, kökleri yerin yedi kat dibine inen, dalları bulutlara değen esrarengiz bir elma ağacı varmış. Bu ağaç yılda yalnızca tek bir elma verirmiş. Elmanın bir yanı al, bir yanı ak imiş; kokusu üç konak öteden duyulurmuş. Rivayet olunurmuş ki bu elma sıradan bir meyve değil; insan kalbinin niyetini ortaya çıkaran bir imtihan tılsımıymış.
+
+Padişah yaşlanınca tahtını kime devredeceğini anlamak için üç oğlunu huzuruna çağırmış. O gün ağacın tek elması olgunlaşıp dalından düşmüş. Padişah: 'Bu sihirli elmayı size emanet ediyorum; akşama kadar aranızda nasıl pay edeceğinizi görünce tahtımın sahibini tayin edeceğim' demiş.
+
+Büyük şehzade elmayı kapıp odasına çekilmiş: 'Bu elmanın bir lokması insana dünyaları fethedecek kuvvet verir derler. Ben bunu tek başıma yerim, koca orduyu tek başıma yenerim!' demiş ve elmanın yarısını bir ısırıkta yutmuş. Fakat elmayı yutar yutmaz yüreğini öyle bir açgözlülük, öyle bir hırs ateşi sarmış ki doymak bilmez olmuş; sarayın kilerlerine saldırıp altüst etmiş, aklı başından gitmiş.
+
+Ortanca şehzade elmanın kalan yarısını kapmış: 'Ben de bunu yer, dünyanın en zengin tüccarı olurum!' diyerek gizlice mideye indirmiş. Onu da amansız bir cimrilik ve şüphe sarmış; odasına kapanıp paralarını saymaya, kardeşlerinden dahi korkup titremeye başlamış.
+
+Sıra en küçük şehzadeye geldiğinde elmadan geriye yalnızca tohumları ve birkaç küçük dilim kalmış. Küçük şehzade o dilimleri almış, sarayın kapısına çıkmış; dışarıda bekleşen yetim çocuklara, piri fani ihtiyarlara paylaştırmış. Tohumlarını ise sarayın bahçesine, toprağa sevgiyle gömmüş ve üzerine su dökmüş.
+
+Akşam olup padişah divanı topladığında iki büyük şehzadenin hırs ve cimrilikten perişan halini görmüş. Küçük şehzadeye dönüp: 'Oğlum, sen ne yaptın elmayı?' diye sormuş. Küçük şehzade başını eğmiş: 'Babacığım, rızık paylaşıldıkça çoğalır; ben elmayı açlara yedirdim, tohumlarını da gelecek nesiller nasiplensin diye toprağa emanet ettim' demiş.
+
+O anda bahçede bir mucize gerçekleşmiş; küçük şehzadenin diktiği tohumlardan fışkıran fidanlar bir anda yeşerip meyveye durmuş, bütün bahçe altın elmalarla dolmuş. Padişah ağlayarak küçük oğlunu bağrına basmış: 'Mülk hırsla değil, paylaşmanın bereketiyle ayakta kalır!' diyerek tacı küçük şehzadenin başına koymuş.`
+      },
+      {
+        id: 9,
+        title: "Kuyudaki Kız",
+        imageName: "kuyudaki kız.jpeg",
+        imageClean: "kuyudaki kız.jpeg",
+        
+        excerpt: "Haset ve kıskançlıkla derin bir kuyuya atılan masum kızın, sabır ve temiz kalbiyle yer altı padişahının imtihanlarından geçip nura kavuşması.",
+        source: "Anadolu-Türk Masalları — Prof. Dr. Saim Sakaoğlu (Akçağ Yayınları, 1999)",
+        fullStory: `Bir varmış, bir yokmuş; evvel zaman içinde, kalbur saman içinde... Masal masal maniki, kuyunun dibi yankı; mazlumun duası deler yedi kat gökteki çarkı...
+
+Vaktiyle bir köyde, dünya tatlısı, melek huylu bir öksüz kızcağız yaşarmış. Adına Fatma derlermiş. Fatma'nın bir üvey anası ve iki de kıskanç üvey kız kardeşi varmış. Üvey kardeşleri gün boyu ayna karşısında süslenir, Fatma'ya ise evin en ağır işlerini yaptırırlarmış: Kül eler, odun taşır, su çekermiş. Lakin Fatma'nın yüzündeki nur ve tebessüm hiç solmazmış.
+
+Günün birinde kızlar köyün dışındaki eski kuyunun başına yün eğirmeye gitmişler. Kıskanç kardeşler Fatma'nın elindeki gümüş iğciği gizlice kuyuya fırlatmışlar: 'Haydi in de al iğciğini, yoksa anamız seni eve sokmaz!' diyerek Fatma'yı zorla itip kör kuyuya düşürmüşler.
+
+Fatma kuyunun dibine düşmüş ama mucize kabilinden burnu bile kanamamış. Gözlerini açtığında karşısında yemyeşil çayırların, billur ırmakların aktığı bambaşka bir yer altı âlemi bulmuş. Yolda yürürken fırında yanmak üzere olan ekmekler görmüş: 'Aman güzel kız, bizi kürekle fırından çıkar, yoksa kömür olacağız!' demişler. Fatma hemen koşup ekmekleri yanmaktan kurtarmış. İleride dalları meyveden kırılmak üzere olan bir elma ağacı: 'Aman kızım, dallarımı silkele, yüküm ağır geldi!' demiş. Fatma elmayı silkelemiş, dallarını ferahlatmış. İleride yaralı bir köpeğin yarasını sarmış.
+
+Nihayetinde nurlu bir sarayın kapısına varmış. Sarayda yer altının bilge sultanı yaşarmış. Sultan Fatma'yı sınamak için ona üç gün hizmet vermiş; Fatma her işi sabırla, güler yüzle ve dürüstlükle yapmış. Üçüncü gün sultan onu huzuruna çağırmış: 'Ey güzel huylu kız! Yaptığın her iyilik senin yolunu açtı. Şimdi sana iki sandık sunuyorum; biri parlak zümrütlerle süslü koca sandık, diğeri sade tahta bir sandık. Hangisini dilersin?'
+
+Fatma: 'Sultanım, bana sade tahta sandık yeter de artar bile' demiş. Sultan onu yeryüzüne çıkaran tılsımlı merdivene bindirmiş. Fatma köydeki evine varıp tahta sandığı açtığında içinden paha biçilmez inciler, altınlar ve elmaslar dökülüvermiş!
+
+Bunu gören haset üvey kardeşler hırsla kuyuya atlamışlar. Yolda fırındaki ekmekleri tekmelemişler, elma ağacına taş atmışlar, yaralı köpeği kovalamışlar. Sultanın sarayına varıp kaba saba davranmışlar ve süslü sandığı kapıp kaçmışlar. Eve gelip sandığı açtıklarında ise içinden yılanlar, akrepler ve katran dumanı çıkmış; neye uğradıklarını şaşırmışlar.
+
+Fatma ise sabrının ve merhametinin mükâfatını almış; servetini köyün gariplerine dağıtıp memleketin adil beyiyle evlenmiş, ömrü boyunca mutluluk içinde yaşamış.`
+      }
+    ];
+
+    const bibliography = [
+      {
+        story: "İnatçı Horoz",
+        author: "Pertev Naili Boratav",
+        book: "Az Gittik Uz Gittik",
+        publisher: "İmge Kitabevi Yayınları",
+        year: "1992 (Ankara)",
+        type: "Hayvan Masalları / Ahlaki-Eğitici Halk Anlatısı"
+      },
+      {
+        story: "Keloğlan ile Köse",
+        author: "Tahir Alangu",
+        book: "Keloğlan Masalları",
+        publisher: "Yapı Kredi Yayınları",
+        year: "2014 (İstanbul)",
+        type: "Zekâ, Mizah ve Sosyal Adalet Masalı"
+      },
+      {
+        story: "Padişahın Üç Oğlu",
+        author: "Theodor Menzel (Derleyen) / Tahir Alangu & Mehmet Kaplan (Hazırlayan)",
+        book: "Billur Köşk Masalları",
+        publisher: "Millî Eğitim Bakanlığı (MEB) Kültür Yayınları",
+        year: "Klasik Derleme",
+        type: "Hükümdarlık, Erdem ve İmtihan Masalı"
+      },
+      {
+        story: "Kırk Kız",
+        author: "Eflatun Cem Güney",
+        book: "Kırk Bir Masal",
+        publisher: "Atatürk Kültür Merkezi Başkanlığı Yayınları",
+        year: "2010 (Ankara)",
+        type: "Tılsımlı Kahramanlık ve Vefa Masalı"
+      },
+      {
+        story: "Akıllı Köylüler",
+        author: "Naki Tezel",
+        book: "Türk Halk Masalları",
+        publisher: "Akçağ Yayınları / Kültür Bakanlığı",
+        year: "2001 (Ankara)",
+        type: "Kıvrak Halk Zekâsı ve Dayanışma Masalı"
+      },
+      {
+        story: "Dev Anası",
+        author: "Pertev Naili Boratav",
+        book: "100 Soruda Türk Halk Edebiyatı & Masal Tip Kataloğu",
+        publisher: "Gerçek Yayınevi",
+        year: "1969 (İstanbul)",
+        type: "Mitolojik Anlatı / Kaf Dağı ve Devler Masalı"
+      },
+      {
+        story: "Üç Nar",
+        author: "Anonim Halk Anlatısı (Yayına Hazırlayan: Tahir Alangu)",
+        book: "Billur Köşk Masalları",
+        publisher: "Yapı Kredi Yayınları",
+        year: "2015 (İstanbul)",
+        type: "Olağanüstü / Tılsımlı Aşk ve Sabır Masalı"
+      },
+      {
+        story: "Sihirli Elma",
+        author: "Eflatun Cem Güney",
+        book: "Masallarımız",
+        publisher: "Kültür ve Turizm Bakanlığı Yayınları / Varlık Yayınları",
+        year: "1988 (İstanbul)",
+        type: "Cömertlik, Adalet ve Paylaşma Masalı"
+      },
+      {
+        story: "Kuyudaki Kız",
+        author: "Prof. Dr. Saim Sakaoğlu",
+        book: "Anadolu-Türk Masalları",
+        publisher: "Akçağ Yayınları",
+        year: "1999 (Ankara)",
+        type: "Sabır, Temiz Kalplilik ve İyilik Masalı"
+      }
+    ];
+
+    // METİN ANALİZİ SONUÇLARI (Google Colab notebook'u bu iki işaretin arasını doldurur)
+    /* ANALIZ_BASLANGIC */
+    const masalAnalizi = {"kelimeler": [{"kok": "şehzade", "toplam": 41, "masallar": {"3": 20, "7": 12, "8": 9}}, {"kok": "köy", "toplam": 29, "masallar": {"1": 9, "2": 3, "3": 2, "5": 9, "6": 2, "9": 4}}, {"kok": "köse", "toplam": 23, "masallar": {"2": 23}}, {"kok": "ana", "toplam": 22, "masallar": {"2": 4, "6": 16, "9": 2}}, {"kok": "kız", "toplam": 21, "masallar": {"4": 10, "7": 6, "9": 5}}, {"kok": "su", "toplam": 18, "masallar": {"1": 1, "2": 1, "4": 1, "7": 13, "8": 1, "9": 1}}, {"kok": "elma", "toplam": 18, "masallar": {"8": 15, "9": 3}}, {"kok": "keloğlan", "toplam": 17, "masallar": {"2": 17}}, {"kok": "altın", "toplam": 17, "masallar": {"2": 5, "3": 9, "6": 1, "8": 1, "9": 1}}, {"kok": "saray", "toplam": 17, "masallar": {"2": 1, "3": 4, "4": 4, "7": 1, "8": 4, "9": 3}}, {"kok": "kırk", "toplam": 15, "masallar": {"3": 1, "4": 12, "7": 2}}, {"kok": "vezir", "toplam": 15, "masallar": {"5": 15}}, {"kok": "padişah", "toplam": 14, "masallar": {"3": 8, "5": 1, "8": 5}}, {"kok": "fatma", "toplam": 14, "masallar": {"9": 14}}, {"kok": "dağ", "toplam": 13, "masallar": {"1": 1, "2": 2, "3": 1, "4": 3, "5": 2, "6": 4}}, {"kok": "nar", "toplam": 13, "masallar": {"7": 13}}, {"kok": "kardeş", "toplam": 12, "masallar": {"1": 1, "4": 6, "8": 1, "9": 4}}, {"kok": "taş", "toplam": 12, "masallar": {"2": 1, "4": 2, "5": 7, "6": 1, "9": 1}}, {"kok": "dev", "toplam": 12, "masallar": {"4": 3, "6": 9}}, {"kok": "can", "toplam": 11, "masallar": {"1": 2, "2": 3, "4": 2, "6": 3, "7": 1}}, {"kok": "köylü", "toplam": 11, "masallar": {"2": 3, "3": 2, "5": 5, "6": 1}}, {"kok": "kılıç", "toplam": 11, "masallar": {"3": 8, "6": 3}}, {"kok": "horoz", "toplam": 10, "masallar": {"1": 10}}, {"kok": "oğul", "toplam": 10, "masallar": {"1": 1, "3": 5, "6": 1, "8": 3}}, {"kok": "sandık", "toplam": 10, "masallar": {"3": 2, "6": 1, "9": 7}}, {"kok": "peri", "toplam": 10, "masallar": {"7": 10}}, {"kok": "akıl", "toplam": 9, "masallar": {"1": 2, "2": 3, "5": 2, "6": 1, "8": 1}}, {"kok": "tilki", "toplam": 9, "masallar": {"1": 9}}, {"kok": "delikanlı", "toplam": 9, "masallar": {"1": 1, "2": 2, "6": 6}}, {"kok": "yol", "toplam": 9, "masallar": {"2": 1, "3": 2, "4": 2, "7": 1, "9": 3}}, {"kok": "ok", "toplam": 9, "masallar": {"3": 8, "6": 1}}, {"kok": "derviş", "toplam": 9, "masallar": {"3": 4, "7": 5}}, {"kok": "gök", "toplam": 8, "masallar": {"1": 1, "4": 2, "5": 2, "6": 1, "7": 1, "9": 1}}, {"kok": "göz", "toplam": 8, "masallar": {"1": 1, "2": 1, "4": 1, "5": 2, "6": 1, "8": 1, "9": 1}}, {"kok": "memleket", "toplam": 8, "masallar": {"2": 1, "3": 4, "4": 1, "7": 1, "9": 1}}, {"kok": "gece", "toplam": 8, "masallar": {"2": 4, "4": 2, "6": 1, "7": 1}}], "anahtar": {"1": ["horoz", "tilki", "kulak", "köpek", "orman", "inat"], "2": ["köse", "keloğlan", "kuyruk", "şart", "bataklık", "koyun"], "3": ["şehzade", "kılıç", "ok", "adalet", "hazine", "padişah"], "4": ["gülperi", "kırk", "kız", "ifrit", "mermer", "kardeş"], "5": ["vezir", "kaya", "muhtar", "kibir", "çoban", "taş"], "6": ["ana", "dev", "ot", "mağara", "delikanlı", "ayna"], "7": ["nar", "peri", "şehzade", "derviş", "kız", "su"], "8": ["elma", "tohum", "şehzade", "padişah", "hırs", "cimrilik"], "9": ["fatma", "sultan", "üvey", "kuyu", "sandık", "kız"]}, "yakin": {"1": 5, "2": 6, "3": 8, "4": 6, "5": 1, "6": 2, "7": 4, "8": 3, "9": 8}, "bicimler": {"adalet": ["adalet", "adaleti", "adaletin", "adaletle"], "akıl": ["aklı", "aklını", "akıl", "akıllara"], "altın": ["altın", "altından", "altınla", "altınlar", "altınları", "altınlarını", "altını"], "ana": ["ana", "anacığım", "anacığını", "anacığının", "anam", "anama", "anamın", "anamız", "anana", "ananın", "anası", "anasına", "anasının"], "ayna": ["ayna", "aynaya", "aynayı"], "bataklık": ["bataklığa", "bataklığın"], "can": ["can", "candan", "canı", "canım", "canımı", "canın", "canından", "canını"], "cimrilik": ["cimrilik", "cimrilikten"], "dağ": ["dağ", "dağa", "dağlar", "dağlara", "dağları", "dağı"], "delikanlı": ["delikanlı", "delikanlılar", "delikanlıları", "delikanlıya"], "derviş": ["derviş", "dervişe", "dervişin"], "dev": ["dev", "devin", "devlerin"], "elma": ["elma", "elmadan", "elmalarla", "elmanın", "elması", "elmayı"], "fatma": ["fatma"], "gece": ["gece"], "gök": ["gök", "gökteki", "göğe", "göğsünü"], "göz": ["gözleri", "gözlerindeki", "gözlerini", "gözünü", "gözünün"], "gülperi": ["gülperi"], "hazine": ["hazine", "hazineni", "hazineyi"], "horoz": ["horoz", "horozla", "horozu", "horozun"], "hırs": ["hırs", "hırsla"], "ifrit": ["ifrit", "ifriti", "ifritin"], "inat": ["inadı", "inadına"], "kardeş": ["kardeş", "kardeşi", "kardeşini", "kardeşler", "kardeşleri", "kardeşlerim", "kardeşlerin", "kardeşlerinden", "kardeşlerini", "kardeşlerinin"], "kaya": ["kaya", "kayanın", "kayaya", "kayayı"], "keloğlan": ["keloğlan"], "kibir": ["kibirle", "kibri", "kibrine", "kibrini"], "koyun": ["koyunlar", "koyunları", "koyunlarını", "koyunu"], "kulak": ["kulak", "kulaklarını", "kulağı", "kulağına"], "kuyruk": ["kuyruk", "kuyrukları", "kuyruklarını", "kuyruğu"], "kuyu": ["kuyunun", "kuyuya"], "köpek": ["köpek", "köpekleri", "köpeği", "köpeğin"], "köse": ["köse"], "köy": ["köy", "köyde", "köydeki", "köye", "köyler", "köyün", "köyüne", "köyünün", "köyünüzün"], "köylü": ["köylüler", "köylülere", "köylüleri", "köylülerin", "köylünün", "köylüye"], "kılıç": ["kılıcın", "kılıcını", "kılıç", "kılıçla", "kılıçları", "kılıçtan"], "kırk": ["kırk", "kırkımız", "kırkımızın"], "kız": ["kız", "kızlar", "kızların", "kızı", "kızım", "kızını"], "mağara": ["mağara", "mağarada", "mağaranın", "mağarasında", "mağarasının", "mağarayı"], "memleket": ["memleket", "memleketi", "memleketin", "memleketinde", "memleketine", "memleketlerine"], "mermer": ["mermer", "mermerini"], "muhtar": ["muhtar", "muhtarını"], "nar": ["nar", "nardan", "narları", "narların", "narı", "narın"], "ok": ["ok", "oku", "okun", "okunu", "okunuz"], "orman": ["ormana", "ormanın"], "ot": ["otu"], "oğul": ["oğlum", "oğlunu", "oğul", "oğullarım"], "padişah": ["padişah", "padişahın"], "peri": ["peri", "periler", "perinin"], "sandık": ["sandık", "sandıklar", "sandıklarını", "sandığı", "sandığını"], "saray": ["saray", "saraya", "sarayda", "saraylar", "sarayı", "sarayımda", "sarayın", "sarayına"], "su": ["su", "suları", "suyu", "suyundan"], "sultan": ["sultan", "sultanı", "sultanım", "sultanın"], "taş": ["taş", "taşı", "taşım", "taşımız"], "tilki": ["tilki", "tilkiler", "tilkinin"], "tohum": ["tohumlardan", "tohumları", "tohumlarını"], "vezir": ["vezir", "veziri", "vezirin"], "yol": ["yol", "yola", "yolda", "yolunu"], "çoban": ["çoban", "çobanı"], "üvey": ["üvey"], "şart": ["şart", "şartlarla", "şartı", "şartın", "şartını"], "şehzade": ["şehzade", "şehzadeler", "şehzadenin", "şehzadesi", "şehzadesini", "şehzadeye", "şehzadeyi"]}};
+    /* ANALIZ_BITIS */
+
+    // Her masalın Vikipedi'de karşılığı olan kahraman, mekân ve motifleri.
+    // Yeni terim eklemek için Vikipedi'deki madde başlığını aynen yazın.
+    const taleTopics = {
+      1: ["Horoz", "Kızıl tilki", "Kaf Dağı"],
+      2: ["Keloğlan", "Tekerleme", "Kadı"],
+      3: ["Padişah", "Şehzade", "Derviş"],
+      4: ["Kaf Dağı", "İfrit", "Tılsım"],
+      5: ["Vezir", "Çoban", "Yankı"],
+      6: ["Dev", "Kaf Dağı"],
+      7: ["Nar", "Peri", "Derviş"],
+      8: ["Elma", "Şehzade", "Tılsım"],
+      9: ["Kuyu", "Padişah", "Tılsım"]
+    };
+
+    // Kaynakçada Vikipedi maddesi bulunan derleyenler
+    const wikiAuthors = ["Pertev Naili Boratav", "Tahir Alangu", "Eflatun Cem Güney", "Naki Tezel", "Saim Sakaoğlu"];
+
+    function readingMinutes(text) {
+      return Math.max(1, Math.round(text.split(/\s+/).length / 180));
+    }
+
+    function buildReadingHTML(tale) {
+      return `
+        <div class="tezhip-frame">
+          ${tezhipSVG}
+        </div>
+        <div class="reading-tools">
+          <button class="tool-btn speak-btn" onclick="toggleSpeech(${tale.id})">Sesli Oku</button>
+          <button class="tool-btn font-down" onclick="changeFontSize(-1)" aria-label="Yazıyı küçült">A−</button>
+          <button class="tool-btn font-up" onclick="changeFontSize(1)" aria-label="Yazıyı büyüt">A+</button>
+          <span class="read-time">Yaklaşık ${readingMinutes(tale.fullStory)} dk okuma</span>
+          <span class="speech-note" role="status"></span>
+        </div>
+        <div class="reading-content-scroll">
+          <div class="story-hero-art">
+            <img src="gorseller/${tale.imageClean}" alt="${tale.title} İllüstrasyonu" loading="lazy" onerror="this.parentElement.hidden = true">
+          </div>
+          <div class="tale-keys">
+            <p>Masalın anahtar sözleri. Seçtiğiniz söz metinde işaretlenir.</p>
+            <div class="chip-row">
+              ${masalAnalizi.anahtar[tale.id].map(k => `<button class="wiki-chip" data-key="${k}" aria-pressed="false" onclick="toggleMark(${tale.id}, '${k}')">${wordLabel(k)}</button>`).join("")}
+            </div>
+          </div>
+          <div class="reading-text">${tale.fullStory.split(/\n\s*\n/).map(p => `<p>${p}</p>`).join("")}</div>
+          <div class="reading-source-badge">
+            <strong>Kaynak:</strong> ${tale.source}
+          </div>
+          <div class="tale-world">
+            <h3>Masalın Dünyası</h3>
+            <p>Masalda geçenleri Vikipedi'den keşfedin.</p>
+            <div class="chip-row">
+              ${taleTopics[tale.id].map(t => `<button class="wiki-chip" data-wiki="${t}">${t}</button>`).join("")}
+            </div>
+            <button class="tool-btn next-tale" onclick="openTale(${masalAnalizi.yakin[tale.id]})">Buna en yakın masal: ${tales.find(t => t.id === masalAnalizi.yakin[tale.id]).title}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTales(list) {
+      const container = document.getElementById('cardsContainer');
+      container.innerHTML = '';
+
+      list.forEach(tale => {
+        const card = document.createElement('article');
+        card.className = 'tale-card';
+        card.setAttribute('data-id', tale.id);
+        card.id = 'tale-card-' + tale.id;
+
+        card.innerHTML = `
+          <div class="tale-summary-box" onclick="toggleTaleReading(${tale.id})">
+            <div class="summary-text-group">
+              <h2 class="tale-title">${tale.title}</h2>
+              <p class="tale-excerpt">${tale.excerpt}</p>
+            </div>
+            <button class="btn-read-toggle" id="btn-read-${tale.id}">Masalı Oku</button>
+          </div>
+          <div class="reading-viewport" id="reading-body-${tale.id}">
+            ${buildReadingHTML(tale)}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleTaleReading(id) {
+      const card = document.getElementById('tale-card-' + id);
+      const btn = document.getElementById('btn-read-' + id);
+      const isActive = card.classList.contains('active');
+
+      if (isActive) {
+        card.classList.remove('active');
+        btn.textContent = 'Masalı Oku';
+        if (speakingId === id) stopSpeech();
+      } else {
+        card.classList.add('active');
+        btn.textContent = 'Kapat';
+      }
+    }
+
+    function linkAuthors(text) {
+      wikiAuthors.forEach(name => {
+        text = text.replace(name, `<button class="author-link" data-wiki="${name}">${name}</button>`);
+      });
+      return text;
+    }
+
+    function renderBib() {
+      const container = document.getElementById('bibList');
+      bibliography.forEach(b => {
+        container.innerHTML += `
+          <div class="bib-item">
+            <strong>${b.story}</strong>
+            Yazar/Derleyen: ${linkAuthors(b.author)}<br>
+            Eser: <em>${b.book}</em><br>
+            Yayınevi: ${b.publisher}, ${b.year}
+          </div>
+        `;
+      });
+    }
+
+    function normalizeTr(str) {
+      if (!str) return '';
+      return str.replace(/İ/g, 'i').replace(/I/g, 'ı').toLocaleLowerCase('tr-TR').trim();
+    }
+
+    function searchByTitle() {
+      const rawInput = document.getElementById('searchInput').value;
+      const normalizedQuery = normalizeTr(rawInput);
+      let found = 0;
+      // Kartlar silinmez, yalnızca gizlenir; böylece açık olan masal arama yaparken kapanmaz.
+      tales.forEach(t => {
+        const match = normalizeTr(t.title).includes(normalizedQuery);
+        document.getElementById('tale-card-' + t.id).hidden = !match;
+        if (match) found++;
+        else if (speakingId === t.id) stopSpeech();
+      });
+      document.getElementById('emptySearch').hidden = found > 0;
+    }
+
+    function chooseRandomTale() {
+      stopSpeech();
+      document.getElementById('searchInput').value = '';
+      searchByTitle();
+
+      document.querySelectorAll('.tale-card').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.btn-read-toggle').forEach(b => b.textContent = 'Masalı Oku');
+
+      const randomTale = tales[Math.floor(Math.random() * tales.length)];
+      const targetCard = document.getElementById('tale-card-' + randomTale.id);
+      const targetBtn = document.getElementById('btn-read-' + randomTale.id);
+
+      if (targetCard) {
+        targetCard.classList.add('active');
+        targetBtn.textContent = 'Kapat';
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      savePref('masal-tema', isDark ? 'gece' : 'gunduz');
+      const icon = document.getElementById('themeIcon');
+      if (isDark) {
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      } else {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      }
+    }
+
+    // ---------------------------------------------------------------
+    // METİN ANALİZİNİN SİTEDE KULLANIMI
+    // masalAnalizi verisi Google Colab notebook'undan gelir.
+    // ---------------------------------------------------------------
+    // Özel adlar büyük harfle gösterilir
+    const properNames = ['keloğlan', 'köse', 'fatma', 'gülperi'];
+    function wordLabel(k) {
+      return properNames.includes(k) ? k[0].toLocaleUpperCase('tr-TR') + k.slice(1) : k;
+    }
+
+    // Seçilen sözün metindeki bütün biçimlerini (şehzade, şehzadenin...) işaretler
+    function markWord(id, root) {
+      const card = document.getElementById('tale-card-' + id);
+      const forms = new Set(root ? masalAnalizi.bicimler[root] : []);
+      card.querySelectorAll('[data-key]').forEach(b => b.setAttribute('aria-pressed', b.dataset.key === root));
+      card.querySelectorAll('.reading-text p').forEach(p => {
+        p.innerHTML = p.textContent.replace(/[a-zçğıöşüâîûA-ZÇĞİÖŞÜÂÎÛ]+/g, w => forms.has(normalizeTr(w)) ? `<mark>${w}</mark>` : w);
+      });
+      const first = card.querySelector('mark');
+      if (first) {
+        const box = card.querySelector('.reading-content-scroll');
+        box.scrollTo({ top: box.scrollTop + first.getBoundingClientRect().top - box.getBoundingClientRect().top - 120, behavior: 'smooth' });
+      }
+    }
+
+    function toggleMark(id, root) {
+      const btn = document.querySelector(`#tale-card-${id} [data-key="${root}"]`);
+      markWord(id, btn.getAttribute('aria-pressed') === 'true' ? null : root);
+    }
+
+    // Bir masalı açar; söz verilirse o sözü metinde işaretler
+    function openTale(id, root) {
+      document.getElementById('searchInput').value = '';
+      searchByTitle();
+      const card = document.getElementById('tale-card-' + id);
+      if (!card.classList.contains('active')) toggleTaleReading(id);
+      if (root) markWord(id, root);
+      card.scrollIntoView({ block: 'start' });
+    }
+
+    function renderWordCloud() {
+      const words = masalAnalizi.kelimeler;
+      const max = words[0].toplam, min = words[words.length - 1].toplam;
+      document.getElementById('wordCloud').innerHTML = [...words]
+        .sort((a, b) => a.kok.localeCompare(b.kok, 'tr'))   // Alfabetik sıra, büyük ve küçük sözleri karıştırır
+        .map(w => {
+          const size = 1.1 + 1.9 * Math.sqrt((w.toplam - min) / (max - min));
+          return `<button class="cloud-word" data-word="${w.kok}" style="font-size:${size.toFixed(2)}rem" aria-pressed="false" aria-label="${wordLabel(w.kok)}, ${w.toplam} kez" onclick="showWord('${w.kok}')">${wordLabel(w.kok)}</button>`;
+        }).join('');
+      showWord(words[0].kok);
+    }
+
+    function showWord(root) {
+      const word = masalAnalizi.kelimeler.find(w => w.kok === root);
+      document.querySelectorAll('.cloud-word').forEach(b => b.setAttribute('aria-pressed', b.dataset.word === root));
+      const rows = Object.entries(word.masallar).sort((a, b) => b[1] - a[1]);
+      const topic = Object.values(taleTopics).flat().find(t => normalizeTr(t) === root);
+      document.getElementById('wordDetail').innerHTML = `
+        <h3>${wordLabel(root)}: ${rows.length} masalda ${word.toplam} kez</h3>
+        ${rows.map(([id, n]) => `
+          <button class="word-row" onclick="openTale(${id}, '${root}')" title="Masalı aç ve bu sözü işaretle">
+            <span>${tales.find(t => t.id === Number(id)).title}</span>
+            <span class="word-bar"><i style="width:${n / rows[0][1] * 80}%"></i>${n}</span>
+          </button>`).join('')}
+        ${topic ? `<button class="wiki-chip" data-wiki="${topic}">Vikipedi'de ${wordLabel(root)}</button>` : ''}
+      `;
+    }
+
+    // ---------------------------------------------------------------
+    // UMAY ANA: imleci (telefonda dokunulan yeri) takip eder.
+    // Tıklanınca Vikipedi API'sinden Umay hakkında bilgi açılır.
+    // ---------------------------------------------------------------
+    (function() {
+      const umay = document.getElementById('umay');
+      const head = document.getElementById('umayHead');
+      const face = document.getElementById('umayFace');
+      const pupils = umay.querySelectorAll('.umay-pupil');
+      let targetX = 0, targetY = 0, x = 0, y = 0, moving = false;
+
+      function lookAt(px, py) {
+        const box = umay.getBoundingClientRect();
+        const dx = px - (box.left + box.width / 2);
+        const dy = py - (box.top + box.height * 0.43);
+        const distance = Math.hypot(dx, dy) || 1;
+        const power = Math.min(1, distance / 120);   // Yakındaki imlece daha yumuşak bakar
+        targetX = dx / distance * power;
+        targetY = dy / distance * power;
+        if (!moving) { moving = true; requestAnimationFrame(step); }
+      }
+
+      function step() {
+        x += (targetX - x) * 0.16;
+        y += (targetY - y) * 0.16;
+        pupils.forEach(p => p.setAttribute('transform', `translate(${x * 3.2} ${y * 3.6})`));
+        face.setAttribute('transform', `translate(${x * 4} ${y * 3})`);
+        head.setAttribute('transform', `translate(${x * 2} ${y * 1.5}) rotate(${x * 8} 70 92)`);
+        moving = Math.abs(targetX - x) + Math.abs(targetY - y) > 0.002;
+        if (moving) requestAnimationFrame(step);
+      }
+
+      window.addEventListener('pointermove', e => lookAt(e.clientX, e.clientY));
+      window.addEventListener('pointerdown', e => lookAt(e.clientX, e.clientY));
+    })();
+
+    // TERCİHLERİ HATIRLAMA (tema ve yazı boyutu)
+    function savePref(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+    function loadPref(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+    const fontSizes = [0.95, 1.05, 1.2, 1.35, 1.5];
+    let fontIndex = 1;
+    function changeFontSize(step) {
+      fontIndex = Math.min(fontSizes.length - 1, Math.max(0, fontIndex + step));
+      document.documentElement.style.setProperty('--read-size', fontSizes[fontIndex] + 'rem');
+      document.querySelectorAll('.font-down').forEach(b => b.disabled = fontIndex === 0);
+      document.querySelectorAll('.font-up').forEach(b => b.disabled = fontIndex === fontSizes.length - 1);
+      savePref('masal-yazi', fontIndex);
+    }
+
+    // ---------------------------------------------------------------
+    // VİKİPEDİ API ENTEGRASYONU
+    // Ücretsizdir, API anahtarı gerekmez. fetch() ile istek atılır,
+    // gelen JSON içinden özet, görsel ve bağlantı alınıp pencerede gösterilir.
+    // ---------------------------------------------------------------
+    const WIKI_API = 'https://tr.wikipedia.org/w/api.php';
+    const wikiCache = {};   // Aynı madde ikinci kez istenirse API'ye tekrar gidilmez
+    let activeTopic = '';
+
+    async function fetchWiki(title) {
+      if (wikiCache[title]) return wikiCache[title];
+
+      const params = new URLSearchParams({
+        action: 'query', format: 'json', formatversion: '2', origin: '*', redirects: '1',
+        prop: 'extracts|pageimages|info',
+        exintro: '1', explaintext: '1', exchars: '700',
+        piprop: 'thumbnail', pithumbsize: '400',
+        inprop: 'url', titles: title
+      });
+      const response = await fetch(WIKI_API + '?' + params, { signal: AbortSignal.timeout(10000) });
+      if (!response.ok) throw new Error('API hatası: ' + response.status);
+
+      const data = await response.json();
+      const page = data.query && data.query.pages[0];
+      if (!page || page.missing || !page.extract) throw new Error('Madde bulunamadı');
+
+      wikiCache[title] = page;
+      return page;
+    }
+
+    async function openWiki(title) {
+      const dialog = document.getElementById('wikiDialog');
+      const body = document.getElementById('wikiBody');
+      activeTopic = title;
+      document.getElementById('wikiTitle').textContent = title;
+      body.innerHTML = '<p>Vikipedi\'den bilgi getiriliyor...</p>';
+      if (!dialog.open) dialog.showModal();
+
+      try {
+        const page = await fetchWiki(title);
+        if (activeTopic !== title) return;   // Kullanıcı bu arada başka maddeye geçtiyse
+        body.innerHTML = '';
+
+        if (page.thumbnail) {
+          const img = document.createElement('img');
+          img.src = page.thumbnail.source;
+          img.alt = title;
+          img.onerror = () => img.remove();
+          body.appendChild(img);
+        }
+        // Dışarıdan gelen metin güvenlik için innerHTML ile değil textContent ile yazılır
+        const text = document.createElement('p');
+        text.textContent = page.extract;
+        const credit = document.createElement('p');
+        credit.className = 'wiki-credit';
+        const link = document.createElement('a');
+        link.href = page.fullurl;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Devamını Vikipedi\'de oku';
+        credit.append(link, ' (metin: CC BY-SA 4.0)');
+        body.append(text, credit);
+      } catch (error) {
+        if (activeTopic !== title) return;
+        body.innerHTML = '<p>Bilgi şu anda getirilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.</p>';
+        const retry = document.createElement('button');
+        retry.className = 'tool-btn';
+        retry.textContent = 'Yeniden Dene';
+        retry.onclick = () => openWiki(title);
+        body.appendChild(retry);
+      }
+    }
+
+    document.addEventListener('click', function(e) {
+      const trigger = e.target.closest('[data-wiki]');
+      if (trigger) openWiki(trigger.dataset.wiki);
+    });
+    document.getElementById('wikiClose').addEventListener('click', () => document.getElementById('wikiDialog').close());
+    document.getElementById('wikiDialog').addEventListener('click', function(e) {
+      if (e.target === this) this.close();   // Pencerenin dışına tıklanınca kapat
+    });
+    document.getElementById('wikiDialog').addEventListener('close', () => activeTopic = '');
+
+    // ---------------------------------------------------------------
+    // SESLİ OKUMA (tarayıcının kendi Web Speech API'si)
+    // Paragraf paragraf okur; durdurulunca kaldığı paragrafı hatırlar.
+    // ---------------------------------------------------------------
+    const synth = window.speechSynthesis;
+    const speechPosition = {};
+    let speakingId = null;
+    let speechRun = 0;
+    if (synth) synth.getVoices();   // Ses listesini önceden yüklet
+
+    function toggleSpeech(id) {
+      if (speakingId === id) { stopSpeech(); return; }
+      stopSpeech();
+
+      const note = document.querySelector('#tale-card-' + id + ' .speech-note');
+      const voices = synth ? synth.getVoices() : [];
+      const voice = voices.find(v => v.lang.toLowerCase().startsWith('tr'));
+      if (!synth || (voices.length > 0 && !voice)) {
+        note.textContent = 'Bu cihazda Türkçe okuma sesi bulunamadı.';
+        return;
+      }
+      note.textContent = '';
+      speakingId = id;
+      document.getElementById('bgAudio').volume = 0.2;   // Anlatıcı duyulsun diye müziği kıs
+      document.querySelector('#tale-card-' + id + ' .speak-btn').textContent = 'Durdur';
+      speakParagraph(id, speechPosition[id] || 0, voice, ++speechRun);
+    }
+
+    function speakParagraph(id, index, voice, run) {
+      const card = document.getElementById('tale-card-' + id);
+      const paragraphs = card.querySelectorAll('.reading-text p');
+      paragraphs.forEach(p => p.classList.remove('speaking'));
+      if (index >= paragraphs.length) {
+        stopSpeech();
+        speechPosition[id] = 0;
+        card.querySelector('.speak-btn').textContent = 'Sesli Oku';
+        return;
+      }
+      const p = paragraphs[index];
+      speechPosition[id] = index;
+      p.classList.add('speaking');
+      const box = card.querySelector('.reading-content-scroll');
+      box.scrollTo({ top: box.scrollTop + p.getBoundingClientRect().top - box.getBoundingClientRect().top - 40, behavior: 'smooth' });
+
+      // Chrome uzun metinleri yarıda kestiği için cümle cümle okutulur
+      const sentences = p.textContent.match(/[^.!?;]+[.!?;'"…]*/g) || [p.textContent];
+      let i = 0;
+      function next() {
+        if (run !== speechRun) return;
+        if (i >= sentences.length) { speakParagraph(id, index + 1, voice, run); return; }
+        const u = new SpeechSynthesisUtterance(sentences[i++].trim());
+        u.lang = 'tr-TR';
+        if (voice) u.voice = voice;
+        u.rate = 0.95;
+        u.onend = next;
+        u.onerror = () => {
+          if (run !== speechRun) return;
+          stopSpeech();
+          card.querySelector('.speech-note').textContent = 'Sesli okuma başlatılamadı. Yeniden deneyin.';
+        };
+        synth.speak(u);
+      }
+      next();
+    }
+
+    function stopSpeech() {
+      if (speakingId === null) return;
+      const card = document.getElementById('tale-card-' + speakingId);
+      speechRun++;
+      synth.cancel();
+      card.querySelector('.speak-btn').textContent = speechPosition[speakingId] > 0 ? 'Devam Et' : 'Sesli Oku';
+      card.querySelectorAll('.speaking').forEach(p => p.classList.remove('speaking'));
+      document.getElementById('bgAudio').volume = 1;
+      speakingId = null;
+    }
+    window.addEventListener('pagehide', stopSpeech);
+
+    renderTales(tales);
+    renderWordCloud();
+    if (loadPref('masal-tema') === 'gece') toggleTheme();
+    changeFontSize((Number(loadPref('masal-yazi') ?? 1) || 0) - fontIndex);
+
+    // ARKA PLAN SESİ KONTROLÜ
+    let isPlaying = false;
+    function toggleAudio() {
+      const audio = document.getElementById('bgAudio');
+      const icon = document.getElementById('audioIcon');
+      
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+      } else {
+        audio.play().then(() => {
+          isPlaying = true;
+          icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+        }).catch(e => {
+          alert("Ses dosyası oynatılamadı. Lütfen 'gorseller' klasöründe 'arka plan ses.mp3' dosyasının olduğundan emin olun.");
+        });
+      }
+    }
+
+    renderBib();
+
+    // DERSTE ÖĞRENİLEN KODLARIN ENTEGRASYONU
+    
+    // 1. Input kontrolü, Alert ve TextContent kullanımı (Ekran Resmi 2026-10-07)
+    document.getElementById("btnFeedback").addEventListener("click", function() {
+      const ad = document.getElementById("visitorName").value.trim();
+      
+      if (ad === "") {
+        alert("Lütfen adınızı yazınız!");
+        return;
+      }
+      
+      document.getElementById("feedbackResult").textContent = "Teşekkürler " + ad + ", masal diyarımıza hoş geldin!";
+      document.getElementById("visitorName").value = ""; // Kutuyu temizle
+    });
+
+    // 2. Yeni sayfa açma mantığı (Ekran Resmi 2026-09-30)
+    // Ödevde HTML tek sayfa olması gerektiği için hakkinda.html yerine GitHub linki açtırıyoruz.
+    document.getElementById("btnRepo").addEventListener("click", function() {
+      window.open("https://github.com", "_blank");
+    });
+
+  </script>
+
+    <!-- ARKA PLAN SESİ (Masalsı Atmosfer) -->
+    <audio id="bgAudio" loop>
+      <source src="gorseller/arka%20plan%20ses.mp3" type="audio/mp3">
+      Tarayıcınız ses etiketini desteklemiyor.
+    </audio>
+
+  </body>
+</html>
